@@ -5,7 +5,8 @@
   "main": "index.html",
   "scripts": {
     "test": "node --check api/_lib.js && node --check api/create-checkout.js && node --check api/create-consultation-invoice.js && node --check api/verify-payment.js && node --check api/calendly-url.js",
-    "dev": "vercel dev",
+    "dev": "node scripts/dev-server.js",
+    "dev:vercel": "vercel dev",
     "deploy": "vercel deploy -y"
   },
   "keywords": [],
