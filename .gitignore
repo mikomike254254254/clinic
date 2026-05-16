@@ -4,6 +4,8 @@ node_modules/
 .env.*
 !.env.example
 npm-debug.log*
+vercel-dev.log
+local-preview.log
 cat_test.html
 debug_*.js
 eroskenya_products.json
