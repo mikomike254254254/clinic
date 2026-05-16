@@ -1,0 +1,6 @@
+node_modules/
+.env
+.env.*
+cat_test.html
+debug_*.js
+eroskenya_scraper.*
