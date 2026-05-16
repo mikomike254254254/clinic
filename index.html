@@ -43,7 +43,7 @@
   --radius-full:999px;
   --nav-h:72px;
 }
-html{scroll-behavior:smooth;font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+html{scroll-behavior:smooth;font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;}
 body{font-family:'Nunito',sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden;line-height:1.6;}
 a{text-decoration:none;color:inherit;}
 ul{list-style:none;}
@@ -265,10 +265,12 @@ input,select,textarea{font-family:'Nunito',sans-serif;}
   position:relative;overflow:hidden;
   border-radius:0 0 var(--radius-xl) var(--radius-xl);
 }
+.hero > .container{width:100%;min-width:0;}
 .hero-bg-circle1{position:absolute;width:600px;height:600px;border-radius:50%;background:rgba(255,255,255,.04);top:-200px;right:-150px;}
 .hero-bg-circle2{position:absolute;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.06);bottom:-100px;left:-100px;}
 .hero-bg-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:32px 32px;}
-.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1;width:100%;}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1;width:100%;min-width:0;}
+.hero-text{min-width:0;}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px 18px;border-radius:var(--radius-full);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;backdrop-filter:blur(10px);}
 .hero-badge .pulse{width:8px;height:8px;border-radius:50%;background:#4CAF50;animation:pulse-anim 1.5s infinite;}
 @keyframes pulse-anim{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.7;transform:scale(.9);}}
@@ -722,14 +724,20 @@ footer{background:#0A1628;color:rgba(255,255,255,.7);padding:60px 0 0;}
 .pm-qty{display:flex;align-items:center;gap:14px;}
 @media(max-width:600px){.product-modal{grid-template-columns:1fr;}.pm-img{border-radius:var(--radius-xl) var(--radius-xl) 0 0;}.pm-img img{min-height:200px;max-height:220px;}}
 
-/* Adoption Pills Banner */
-.adoption-banner{background:linear-gradient(135deg,#B71C1C,#E53935);border-radius:var(--radius-xl);padding:40px;margin:60px 0;display:flex;align-items:center;gap:30px;flex-wrap:wrap;}
+/* Pregnancy care banner */
+.adoption-banner{background:linear-gradient(135deg,var(--blue-dark),var(--blue),#0288D1);border-radius:var(--radius-xl);padding:40px;margin:60px 0;display:flex;align-items:center;gap:30px;flex-wrap:wrap;box-shadow:var(--shadow-md);}
 .adoption-banner-icon{font-size:56px;flex-shrink:0;}
 .adoption-banner-text h3{font-family:'Outfit',sans-serif;font-size:26px;color:#fff;margin-bottom:8px;}
 .adoption-banner-text p{font-size:15px;color:rgba(255,255,255,.85);line-height:1.65;max-width:500px;}
 .adoption-banner-actions{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap;}
-.btn-white{background:#fff;color:#C62828;border:none;padding:13px 24px;border-radius:var(--radius-full);font-size:14px;font-weight:800;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;}
-.btn-white:hover{background:#FFEBEE;transform:translateY(-2px);}
+.btn-white{background:#fff;color:var(--blue-dark);border:none;padding:13px 24px;border-radius:var(--radius-full);font-size:14px;font-weight:800;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;}
+.btn-white:hover{background:var(--blue-pale);transform:translateY(-2px);}
+.medical-info{background:var(--blue-ultra);border:1px solid var(--border);border-radius:var(--radius-md);padding:0;margin:22px 0 0;overflow:hidden;}
+.medical-info summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;cursor:pointer;font-weight:800;color:var(--blue-dark);}
+.medical-info summary::-webkit-details-marker{display:none;}
+.medical-info summary i{color:var(--blue);}
+.medical-info-body{padding:0 18px 18px;color:var(--text2);font-size:13.5px;line-height:1.7;}
+.medical-info-body strong{color:var(--text);}
 
 /* New Arrivals Band */
 .new-arrivals{padding:60px 0;background:var(--bg2);}
@@ -962,10 +970,10 @@ footer{background:#0A1628;color:rgba(255,255,255,.7);padding:60px 0 0;}
 .budget-stars{display:flex;gap:2px;margin-bottom:6px;}
 
 /* ==========================================
-   ABORTION PILLS / EMERGENCY PRIORITY BANNER
+   PREGNANCY CARE / EMERGENCY PRIORITY BANNER
 ========================================== */
 .priority-emergency{
-  background:linear-gradient(135deg,#880E4F,#AD1457,#C2185B);
+  background:linear-gradient(135deg,var(--blue-dark),var(--blue),#0288D1);
   background-size:300% 300%;
   animation:grad-shift 7s ease infinite;
   border-radius:var(--radius-xl);
@@ -977,17 +985,20 @@ footer{background:#0A1628;color:rgba(255,255,255,.7);padding:60px 0 0;}
 }
 .priority-emergency-icon{
   width:64px;height:64px;border-radius:18px;
-  background:rgba(255,255,255,.15);
+  background:rgba(255,255,255,.16);
   display:flex;align-items:center;justify-content:center;
   font-size:28px;flex-shrink:0;
 }
 .priority-emergency-text h4{font-family:'Outfit',sans-serif;font-size:20px;color:#fff;margin-bottom:4px;}
 .priority-emergency-text p{font-size:13px;color:rgba(255,255,255,.8);line-height:1.6;max-width:420px;}
 .priority-emergency-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;}
-.priority-btn-white{background:#fff;color:#880E4F;border:none;padding:10px 20px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s;}
-.priority-btn-white:hover{background:#FCE4EC;}
+.priority-btn-white{background:#fff;color:var(--blue-dark);border:none;padding:10px 20px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s;}
+.priority-btn-white:hover{background:var(--blue-pale);}
 .priority-btn-ghost{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);color:#fff;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
 .priority-btn-ghost:hover{background:rgba(255,255,255,.25);}
+.consult-gated-note{background:var(--blue-ultra);border:1px solid var(--border);color:var(--blue-dark);border-radius:var(--radius-sm);padding:10px 12px;font-size:12px;font-weight:700;line-height:1.45;display:flex;gap:8px;align-items:flex-start;}
+.consult-gallery{display:flex;gap:8px;flex-wrap:wrap;}
+.consult-gallery img{width:54px;height:54px;border:1px solid var(--border);border-radius:10px;object-fit:cover;background:#fff;}
 @media(max-width:600px){
   .priority-emergency-actions{margin-left:0;width:100%;}
   .budget-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
@@ -1681,26 +1692,32 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
     </div>
   </div>
 
-  <!-- EMERGENCY / ABORTION PILLS — PRIORITY SECTION -->
+  <!-- EMERGENCY / PREGNANCY CARE PRIORITY SECTION -->
   <section style="background:var(--white);padding:70px 0 0;">
     <div class="container">
       <div class="adoption-banner">
         <div class="adoption-banner-icon"><i class="fas fa-shield-heart" style="font-size:28px;color:#fff;"></i></div>
         <div class="adoption-banner-text">
-          <h3>Emergency Contraceptive &amp; Abortion Pills</h3>
-          <p>Need emergency contraception? Our morning-after pills — Postinor-2, Levonelle, EllaOne — are available over-the-counter with discreet same-day delivery across Nairobi. No prescription required. Effective up to 120 hours after unprotected sex. Speak to a certified pharmacist for guidance.</p>
+          <h3>Emergency &amp; Pregnancy Care</h3>
+          <p>Emergency contraception stays available through normal checkout. Pregnancy-care medicines such as misoprostol or mifepristone are handled through a private provider review first, with Paystack invoice payment only after the consultation pathway is started.</p>
         </div>
         <div class="adoption-banner-actions">
-          <button class="btn-white" onclick="filterAndGoShop('Emergency')"><i class="fas fa-pills"></i> Shop Emergency Pills</button>
-          <button class="btn-hero-ghost" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);color:#fff;padding:12px 22px;border-radius:var(--radius-full);font-size:14px;font-weight:700;cursor:pointer;" onclick="showPage('booking')"><i class="fas fa-user-doctor"></i> Speak to a Doctor</button>
+          <button class="btn-white" onclick="filterAndGoShop('Emergency')"><i class="fas fa-pills"></i> View care options</button>
+          <button class="btn-hero-ghost" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);color:#fff;padding:12px 22px;border-radius:var(--radius-full);font-size:14px;font-weight:700;cursor:pointer;" onclick="showPage('booking')"><i class="fas fa-user-doctor"></i> Private consult</button>
         </div>
       </div>
+      <details class="medical-info">
+        <summary><span><i class="fas fa-circle-info"></i> Medication abortion is not emergency contraception</span><i class="fas fa-chevron-down"></i></summary>
+        <div class="medical-info-body">
+          <strong>Mifepristone</strong> and <strong>misoprostol</strong> are prescription pregnancy-care medicines used only with provider guidance. Emergency contraception helps prevent pregnancy after sex; medication abortion is different and needs eligibility review, safety screening, follow-up guidance and clear urgent-care instructions from a qualified clinician.
+        </div>
+      </details>
 
       <!-- Emergency Products Row -->
       <div style="padding:40px 0;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
-          <h3 style="font-family:'Outfit',sans-serif;font-size:26px;font-weight:800;color:var(--text);">Emergency Contraceptives — In Stock Now</h3>
-          <span class="tag tag-green"><i class="fas fa-circle" style="font-size:8px;"></i> &nbsp;Same-day Nairobi delivery</span>
+          <h3 style="font-family:'Outfit',sans-serif;font-size:26px;font-weight:800;color:var(--text);">Emergency &amp; Pregnancy Care</h3>
+          <span class="tag tag-green"><i class="fas fa-circle" style="font-size:8px;"></i> &nbsp;Private provider review available</span>
         </div>
         <div class="products-grid" id="emergencyProductsGrid"></div>
       </div>
@@ -1767,18 +1784,18 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
     </div>
   </div>
 
-  <!-- PRIORITY EMERGENCY / ABORTION PILLS BANNER -->
+  <!-- PRIORITY PREGNANCY CARE BANNER -->
   <section style="padding:32px 0 0;background:var(--white);">
     <div class="container">
       <div class="priority-emergency">
-        <div class="priority-emergency-icon">🚨</div>
+        <div class="priority-emergency-icon"><i class="fas fa-user-doctor" style="color:#fff;"></i></div>
         <div class="priority-emergency-text">
-          <h4>Emergency & Abortion Pills — Fast, Discreet Delivery</h4>
-          <p>Postinor-2, Misoprostol, Mifepristone and all emergency contraceptives in stock. Delivered in plain packaging within hours. Nairobi same-day available.</p>
+          <h4>Private Pregnancy-Care Consults</h4>
+          <p>Misoprostol and mifepristone requests require provider review before payment or delivery. Normal emergency contraception and health-shop products still use the regular cart checkout.</p>
         </div>
         <div class="priority-emergency-actions">
-          <button class="priority-btn-white" onclick="filterAndGoShop('Emergency')"><i class="fas fa-pills"></i> Emergency Pills</button>
-          <button class="priority-btn-ghost" onclick="filterAndGoShop('Contraceptives')"><i class="fas fa-shield-heart"></i> All Contraceptives</button>
+          <button class="priority-btn-white" onclick="filterAndGoShop('Emergency')"><i class="fas fa-user-doctor"></i> Consult options</button>
+          <button class="priority-btn-ghost" onclick="filterAndGoShop('Vaginal Dryness')"><i class="fas fa-heart-pulse"></i> Health products</button>
         </div>
       </div>
     </div>
@@ -2374,6 +2391,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
                   <option>Contraception & Family Planning</option>
                   <option>STI Testing & Treatment</option>
                   <option>Emergency Contraception</option>
+                  <option>Private pregnancy care</option>
                   <option>Sexual Health General</option>
                   <option>Relationship & Sexual Wellness</option>
                 </select>
@@ -2581,33 +2599,39 @@ const quickCategories = [
 ];
 
 const healthProducts = [
+  // ===== CONSULT-GATED PREGNANCY CARE =====
+  { id: 1, name: 'Misoprostol Original', cat: 'Emergency', price: 2900, oldPrice: null, rating: 4.8, reviews: 126, badge: 'Consult', img: 'assets/products/miso.png', gallery: ['assets/products/miso.png','assets/products/miso2.png','assets/products/miso-generic.png'], requiresConsult: true, ctaLabel: 'Request private consult', sourceName: 'Private provider review', sourceUrl: '#', medicalNotice: 'Medication abortion is not emergency contraception. This medicine requires private provider guidance before any payment or delivery.', desc: 'Original misoprostol listing for confidential pregnancy-care consultation. A clinician must review eligibility, timing, safety questions and follow-up before fulfillment.' },
+  { id: 2, name: 'Misoprostol Generic', cat: 'Emergency', price: 1699, oldPrice: null, rating: 4.6, reviews: 94, badge: 'Generic', img: 'assets/products/miso-generic.png', gallery: ['assets/products/miso-generic.png','assets/products/miso.png','assets/products/miso2.png'], requiresConsult: true, ctaLabel: 'Request private consult', sourceName: 'Private provider review', sourceUrl: '#', medicalNotice: 'Medication abortion is not emergency contraception. This medicine requires private provider guidance before any payment or delivery.', desc: 'Generic misoprostol option shown for consultation intake only. Provider review is required to discuss appropriate care, risks, warning signs and follow-up.' },
+  { id: 3, name: 'Mifepristone Original', cat: 'Emergency', price: 2500, oldPrice: null, rating: 4.7, reviews: 88, badge: 'Consult', img: 'assets/products/mesoo.jpeg', gallery: ['assets/products/mesoo.jpeg','assets/products/msso.jpeg','assets/products/miso.png'], requiresConsult: true, ctaLabel: 'Request private consult', sourceName: 'Private provider review', sourceUrl: '#', medicalNotice: 'Mifepristone is used only under provider direction and is not the same as Plan B or morning-after pills.', desc: 'Original mifepristone listing for a private consultation pathway. A qualified provider must confirm suitability and advise on the complete regimen and follow-up.' },
+  { id: 4, name: 'Mifepristone Generic', cat: 'Emergency', price: 1700, oldPrice: null, rating: 4.5, reviews: 71, badge: 'Generic', img: 'assets/products/mesoo-generic.jpeg', gallery: ['assets/products/mesoo-generic.jpeg','assets/products/msso.jpeg','assets/products/miso2.png'], requiresConsult: true, ctaLabel: 'Request private consult', sourceName: 'Private provider review', sourceUrl: '#', medicalNotice: 'Mifepristone is used only under provider direction and is not the same as Plan B or morning-after pills.', desc: 'Generic mifepristone option shown for confidential intake. Payment and delivery are handled only after provider review and approval.' },
+
   // ===== pH BALANCING & ODOR CONTROL =====
-  { id: 1, name: 'Vagisil pH Balance Wash 240ml', cat: 'pH & Odor Control', price: 890, oldPrice: 1100, rating: 4.8, reviews: 1243, badge: '#1 Seller', img: 'https://images.unsplash.com/photo-1570194065650-d99fb4cb9dc2?w=400&q=80', desc: 'Clinically tested feminine wash that maintains healthy vaginal pH 3.5–4.5. Fragrance-free, dermatologist recommended.' },
-  { id: 2, name: 'RepHresh Vaginal Gel (3-pack)', cat: 'pH & Odor Control', price: 1450, oldPrice: 1900, rating: 4.7, reviews: 867, badge: 'Bestseller', img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80', desc: 'Doctor-recommended gel that eliminates feminine odor and maintains vaginal pH balance for up to 3 days.' },
-  { id: 3, name: 'Canesbalance Bacterial Vaginosis Gel', cat: 'pH & Odor Control', price: 1200, oldPrice: 1550, rating: 4.6, reviews: 654, badge: 'Sale', img: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80', desc: 'Lactic acid gel that restores vaginal pH and relieves BV symptoms including odor and discharge.' },
-  { id: 4, name: 'Intimate Rose Feminine Deodorant Spray', cat: 'pH & Odor Control', price: 650, oldPrice: null, rating: 4.5, reviews: 432, badge: 'New', img: 'https://images.unsplash.com/photo-1556228852-6d35a585d566?w=400&q=80', desc: 'Gentle, gynecologist-approved spray with natural ingredients. Eliminates odor without disrupting flora.' },
-  { id: 5, name: 'Boric Acid Vaginal Suppositories 600mg (30ct)', cat: 'pH & Odor Control', price: 1750, oldPrice: 2200, rating: 4.9, reviews: 2109, badge: 'Top Rated', img: 'https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=400&q=80', desc: 'Pharmaceutical grade boric acid suppositories for chronic BV and yeast. Restores acidic pH naturally.' },
+  { id: 5, name: 'Vagisil PH Balance Intimate Wash 250ml', cat: 'pH & Odor Control', price: 1450, oldPrice: null, rating: 4.6, reviews: 238, badge: 'Jumia Ref', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/08/7476723/1.jpg?3926', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/catalog/?q=Vagisil%20PH%20Balance%20Intimate%20Wash%20250ml', desc: 'pH-focused intimate wash for daily external cleansing and freshness. Gentle store copy based on Jumia-referenced feminine wash listings.' },
+  { id: 6, name: 'Beauty Formulas Gentle Intimate Cleaning Wash 250ml', cat: 'pH & Odor Control', price: 899, oldPrice: null, rating: 4.5, reviews: 184, badge: null, img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/08/7476723/1.jpg?3926', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/beauty-formulas-gentle-intimate-cleaning-wash-soap-free-feminine-hygiene-nk-325663893.html', desc: 'Soap-free feminine cleansing wash for everyday external hygiene. Formulated for a gentle clean without a harsh feel.' },
+  { id: 7, name: 'Beauty Formulas Feminine Intimate Cleansing Wash with Aloe Vera', cat: 'pH & Odor Control', price: 980, oldPrice: null, rating: 4.4, reviews: 142, badge: null, img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/08/7476723/1.jpg?3926', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/catalog/?q=Beauty%20Formulas%20Feminine%20Intimate%20Cleansing%20Wash%20Aloe%20Vera', desc: 'Aloe vera intimate cleansing wash for gentle daily freshness. For external use only and best paired with routine hygiene.' },
+  { id: 8, name: 'Femfresh Active Wash 250ml', cat: 'pH & Odor Control', price: 699, oldPrice: null, rating: 4.7, reviews: 316, badge: 'Popular', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/99/9416723/1.jpg?2594', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/femfresh-active-wash-comfort-freshness-confidence-250ml-327614999.html', desc: 'Active intimate wash for comfort, freshness and confidence. Designed for external daily cleansing.' },
+  { id: 9, name: "Summer's Eve Sheer Floral pH Balanced Feminine Wash", cat: 'pH & Odor Control', price: 1250, oldPrice: null, rating: 4.4, reviews: 119, badge: null, img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/88/9404723/1.jpg?1197', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/catalog/?q=Summer%27s%20Eve%20Sheer%20Floral%20pH%20Balanced%20Feminine%20Wash', desc: 'Lightly scented pH-balanced feminine wash for external use. A discreet option for everyday freshness.' },
 
   // ===== PROBIOTICS & DAILY SUPPLEMENTS =====
-  { id: 6, name: 'Culturelle Womens Vaginal & Digestive Probiotic', cat: 'Probiotics & Supplements', price: 2400, oldPrice: 2900, rating: 4.8, reviews: 1876, badge: 'Bestseller', img: 'https://images.unsplash.com/photo-1550572017-edd951aa8ca6?w=400&q=80', desc: '15 billion CFU Lactobacillus rhamnosus GG — dual-action formula for vaginal and gut microbiome balance.' },
-  { id: 7, name: 'Garden of Life Dr. Formulated Vaginal Probiotic', cat: 'Probiotics & Supplements', price: 3100, oldPrice: 3800, rating: 4.9, reviews: 1023, badge: 'Hot', img: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=400&q=80', desc: '50 billion CFU with 16 strains including L. acidophilus & L. reuteri. Clinically studied for vaginal flora.' },
-  { id: 8, name: 'Love Wellness Good Girl Probiotics (30ct)', cat: 'Probiotics & Supplements', price: 1850, oldPrice: null, rating: 4.7, reviews: 786, badge: null, img: 'https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=400&q=80', desc: 'Formulated by OB/GYNs with L. acidophilus & L. rhamnosus for urinary tract and vaginal health.' },
-  { id: 9, name: 'AZO Complete Feminine Balance Daily Probiotic', cat: 'Probiotics & Supplements', price: 1550, oldPrice: 1900, rating: 4.6, reviews: 945, badge: 'Sale', img: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?w=400&q=80', desc: 'INTELLIFLORA blend of 4 strains naturally found in healthy vaginal flora. Daily support capsule.' },
-  { id: 10, name: 'Intimate Prenatal & Womens Multivitamin + Probiotic', cat: 'Probiotics & Supplements', price: 2200, oldPrice: 2700, rating: 4.8, reviews: 612, badge: 'Popular', img: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&q=80', desc: 'Complete womens multivitamin with 5 billion CFU probiotic blend. Supports hormonal balance & immunity.' },
+  { id: 10, name: 'Dada Care Probiotic Feminine Foam Wash', cat: 'Probiotics & Supplements', price: 1999, oldPrice: null, rating: 4.6, reviews: 201, badge: 'Foam', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/19/9016723/1.jpg?0142', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/care-probiotic-feminine-foam-wash-intimate-wipes-dada-mpg10297162.html', desc: 'Foaming feminine wash inspired by probiotic-care listings. Helps support a gentle daily cleansing routine.' },
+  { id: 11, name: 'Dada Probiotic Feminine Foam Wash Fragrance-Free', cat: 'Probiotics & Supplements', price: 2100, oldPrice: null, rating: 4.5, reviews: 164, badge: 'Fragrance-Free', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/04/0859623/1.jpg?9979', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/catalog/?q=Dada%20Probiotic%20Feminine%20Foam%20Wash%20Fragrance%20Free', desc: 'Fragrance-free probiotic-style foam wash for sensitive daily care. Suitable for external intimate cleansing.' },
+  { id: 12, name: 'Femfresh Soothing Intimate Wash with Cranberry & Probiotics', cat: 'Probiotics & Supplements', price: 1330, oldPrice: null, rating: 4.7, reviews: 258, badge: 'Soothing', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/19/6654723/1.jpg?5781', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/soothing-intimate-wash-with-cranberry-probiotics-extracts-250ml-femfresh-mpg10279829.html', desc: 'Soothing intimate wash with cranberry and probiotic extracts. Made for external cleansing and comfort.' },
+  { id: 13, name: 'Femfresh Ultimate Care Soothing Wash with Cranberry & Probiotics', cat: 'Probiotics & Supplements', price: 1425, oldPrice: null, rating: 4.6, reviews: 197, badge: null, img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/97/0364723/1.jpg?5579', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/femfresh-soothing-intimate-wash-with-cranberry-probiotics-extracts-250ml-327463079.html', desc: 'Ultimate care soothing wash for everyday intimate freshness. Cranberry and probiotic-extract positioning based on Jumia listing names.' },
+  { id: 14, name: 'Dada Probiotic Feminine Foam Wash + Intimate Wipes', cat: 'Probiotics & Supplements', price: 4350, oldPrice: null, rating: 4.8, reviews: 143, badge: 'Bundle', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/19/9016723/1.jpg?0142', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/care-probiotic-feminine-foam-wash-intimate-wipes-dada-mpg10297162.html', desc: 'Foam wash and intimate wipes bundle for discreet freshness at home or on the go.' },
 
-  // ===== VAGINAL DRYNESS MEDICATIONS & MOISTURIZERS =====
-  { id: 11, name: 'Replens Long-Lasting Vaginal Moisturizer (8 applications)', cat: 'Vaginal Dryness', price: 1650, oldPrice: 2100, rating: 4.8, reviews: 1432, badge: '#1 Seller', img: 'https://images.unsplash.com/photo-1570194065650-d99fb4cb9dc2?w=400&q=80', desc: 'Clinically proven non-hormonal moisturizer that provides 3-day relief from vaginal dryness and irritation.' },
-  { id: 12, name: 'Vagifem Vaginal Tablets 10mcg (18 tabs)', cat: 'Vaginal Dryness', price: 3200, oldPrice: 3900, rating: 4.9, reviews: 789, badge: 'Rx-Free', img: 'https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=400&q=80', desc: 'Low-dose estradiol hemihydrate vaginal tablets for menopausal vaginal dryness. Locally acting, minimal systemic absorption.' },
-  { id: 13, name: 'KY Liquibeads Vaginal Moisturizer (16 beads)', cat: 'Vaginal Dryness', price: 1100, oldPrice: 1400, rating: 4.6, reviews: 567, badge: 'Sale', img: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&q=80', desc: 'Gentle pre-filled ovules that melt to provide immediate and lasting moisture. OB/GYN tested.' },
-  { id: 14, name: 'Hyalogyn Vaginal Gel Stick 30ml', cat: 'Vaginal Dryness', price: 2400, oldPrice: 2900, rating: 4.7, reviews: 398, badge: 'New', img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80', desc: 'Hyaluronic acid based vaginal gel — restores natural moisture barrier. Hormone-free solution.' },
-  { id: 15, name: 'Pjur Med Premium Glide Lubricant 100ml', cat: 'Vaginal Dryness', price: 1800, oldPrice: null, rating: 4.8, reviews: 1102, badge: 'Bestseller', img: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&q=80', desc: 'Medical grade silicone lubricant for chronic dryness. Long-lasting, condom safe, certified by gynecologists.' },
+  // ===== VAGINAL DRYNESS & MOISTURIZERS =====
+  { id: 15, name: 'Replens MD Long Lasting Vaginal Moisturiser 6s', cat: 'Vaginal Dryness', price: 4099, oldPrice: null, rating: 4.8, reviews: 221, badge: 'Moisturiser', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/32/3584723/1.jpg?3451', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/replens-md-long-lasting-vaginal-moisturiser-6s-327485323.html', desc: 'Long-lasting vaginal moisturiser pack for dryness support. Use as directed on the product label.' },
+  { id: 16, name: 'KY Jelly Lubricating Gel 82g', cat: 'Vaginal Dryness', price: 1949, oldPrice: null, rating: 4.7, reviews: 302, badge: 'Lubricant', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/11/2728462/1.jpg?0555', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/ky-jelly-jelly-lubricating-gel-82gm-264827211.html', desc: 'Water-based lubricating gel for comfort and intimacy. Compatible with many everyday personal-care needs.' },
+  { id: 17, name: 'Durex Play Feel Lube 50ml', cat: 'Vaginal Dryness', price: 1345, oldPrice: null, rating: 4.7, reviews: 276, badge: 'Durex', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/85/4870981/1.jpg?4079', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/durex-play-feel-lube-50ml-189078458.html', desc: 'Smooth Durex Play lubricant for added comfort during intimacy. Delivered discreetly in plain packaging.' },
+  { id: 18, name: 'Durex Play Tingling 50ml', cat: 'Vaginal Dryness', price: 1350, oldPrice: null, rating: 4.5, reviews: 198, badge: 'Tingling', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/37/7893682/1.jpg?1240', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/durex-play-tingling-50ml-286398773.html', desc: 'Tingling intimate lubricant for couples seeking a cooling sensation. Use only as directed.' },
+  { id: 19, name: 'Water-Based Lubricant 215ml', cat: 'Vaginal Dryness', price: 509, oldPrice: null, rating: 4.3, reviews: 151, badge: 'Value', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/46/0909523/1.jpg?0946', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/runsone-siyi-215ml-sex-lubricants-water-based-lube-massage-body-gel-vagina-anal-g-spot-masturbate-lubes-adult-toy-b-d-sm-play-game-intimate-pleasure-love-oil-for-women-men-couple-325909064.html', desc: 'Value-size water-based lubricant for intimate comfort. Check ingredients before use if sensitive.' },
 
   // ===== YEAST INFECTION & BV TREATMENTS =====
-  { id: 16, name: 'Canesten Clotrimazole 1% Cream + Applicator', cat: 'Yeast & BV Treatment', price: 780, oldPrice: 1000, rating: 4.8, reviews: 2341, badge: '#1 Seller', img: 'https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=400&q=80', desc: 'Clinically proven antifungal cream for vaginal thrush (Candida). Provides fast relief from itching and burning.' },
-  { id: 17, name: 'Fluconazole 150mg Single Dose Tablet (Diflucan)', cat: 'Yeast & BV Treatment', price: 450, oldPrice: 600, rating: 4.9, reviews: 3102, badge: 'Hot', img: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&q=80', desc: 'Single-dose oral antifungal for yeast infections. Works in 1 day — most trusted OTC treatment.' },
-  { id: 18, name: 'Metronidazole 400mg BV Treatment (7-day)', cat: 'Yeast & BV Treatment', price: 320, oldPrice: 480, rating: 4.7, reviews: 1876, badge: 'Sale', img: 'https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=400&q=80', desc: 'Antibiotic treatment for bacterial vaginosis. 7-day course eliminates BV-causing anaerobic bacteria.' },
-  { id: 19, name: 'Gynazole-1 Butoconazole 2% Cream', cat: 'Yeast & BV Treatment', price: 1350, oldPrice: 1700, rating: 4.6, reviews: 534, badge: null, img: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?w=400&q=80', desc: 'Single-dose prescription-strength antifungal vaginal cream. One application provides complete treatment.' },
-  { id: 20, name: 'Monistat 7 Complete Therapy Combination Pack', cat: 'Yeast & BV Treatment', price: 1900, oldPrice: 2300, rating: 4.8, reviews: 1567, badge: 'Popular', img: 'https://images.unsplash.com/photo-1550572017-edd951aa8ca6?w=400&q=80', desc: 'Complete 7-day miconazole nitrate treatment with external itch cream. #1 OB/GYN recommended brand.' },
+  { id: 20, name: 'Himalaya V-Gel 30g', cat: 'Yeast & BV Treatment', price: 999, oldPrice: null, rating: 4.6, reviews: 247, badge: 'V-Gel', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/30/9005723/1.jpg?7257', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/himalaya-v-gel-quellsinfections-relievessymptoms-30g-327500903.html', desc: 'Vaginal wellness gel listing for itchiness/discomfort support. Seek medical advice for persistent symptoms.' },
+  { id: 21, name: 'Himalaya V-Gel Vaginal Wellness Swab', cat: 'Yeast & BV Treatment', price: 1299, oldPrice: null, rating: 4.5, reviews: 172, badge: null, img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/20/378585/1.jpg?9401', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/v-gel-vaginal-wellness-swab-himalaya-mpg361583.html', desc: 'Vaginal wellness gel option with natural-extract positioning. Consult a clinician for suspected infection.' },
+  { id: 22, name: 'Himalaya V-Gel Protection & Comfort Gel', cat: 'Yeast & BV Treatment', price: 1099, oldPrice: null, rating: 4.5, reviews: 188, badge: 'Comfort', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/79/1617713/1.jpg?0318', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/himalayas-himalayas-himalaya-v-gel-30g-green-feminine-hygiene-gel-for-vaginal-discharge-relief-317716197.html', desc: 'Comfort-focused V-Gel listing for feminine hygiene support. Not a substitute for diagnosis or prescription care.' },
+  { id: 23, name: 'Himalayas V-GEL Infection Relief Listing', cat: 'Yeast & BV Treatment', price: 1100, oldPrice: null, rating: 4.4, reviews: 133, badge: 'Relief', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/47/7910723/1.jpg?1737', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/himalaya-himalaya-v-gel-30g-relieves-infections-itchiness-moisturizer-327019774.html', desc: 'Jumia-referenced V-Gel relief listing. Symptoms such as odor, discharge, pain or fever should be reviewed by a clinician.' },
+  { id: 24, name: 'Boric Acid Antiseptic Listing', cat: 'Yeast & BV Treatment', price: 644, oldPrice: null, rating: 4.1, reviews: 87, badge: 'Caution', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/58/8895423/1.jpg?4631', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/faholo-faholo-boric-acid-100-gm-white-crystalline-powder-for-antiseptic-pest-control-324598885.html', medicalNotice: 'Caution: boric acid powder listings are not automatically vaginal suppositories. Use only products specifically labeled for intimate use and seek clinician guidance.', desc: 'Antiseptic boric-acid reference listing shown with caution. This is not presented as a vaginal treatment unless verified by a health professional.' },
 ];
 
 const toyCategories = [
@@ -2708,6 +2732,7 @@ const faqs = [
 ========================================== */
 let cart = [];
 let wishlist = [];
+let requestedConsultProduct = null;
 
 /* ==========================================
    CALENDAR STATE
@@ -2806,6 +2831,19 @@ function renderProductCard(p) {
   const oldPriceHtml = p.oldPrice ? `<span class="product-price-old">KES ${p.oldPrice.toLocaleString()}</span>` : '';
   const isWished = wishlist.includes(p.id);
   const safeName = (p.name||'').replace(/"/g, '&quot;');
+  const consultNote = p.requiresConsult ? `<div class="consult-gated-note"><i class="fas fa-user-doctor"></i><span>Provider review required before payment or delivery.</span></div>` : '';
+  const actionsHtml = p.requiresConsult ? `
+          <button class="buy-now-btn" style="grid-column:1/-1;" onclick="event.stopPropagation();requestPrivateConsult(${p.id})">
+            <i class="fas fa-user-doctor"></i> ${p.ctaLabel || 'Request private consult'}
+          </button>
+        ` : `
+          <button class="buy-now-btn" onclick="event.stopPropagation();addToCart(${p.id});showPage('cart')">
+            <i class="fas fa-bolt"></i> Buy Now
+          </button>
+          <button class="add-to-cart-btn" onclick="event.stopPropagation();addToCart(${p.id})" title="Add to basket">
+            <i class="fas fa-basket-shopping"></i>
+          </button>
+        `;
   return `
     <div class="product-card">
       <div class="product-img" onclick="openProductModal(${p.id})" style="cursor:pointer;">
@@ -2819,6 +2857,7 @@ function renderProductCard(p) {
         <div class="product-cat">${p.cat}</div>
         <div class="product-name">${p.name}</div>
         <div style="font-size:11.5px;color:var(--muted);line-height:1.5;margin:3px 0 6px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;">${p.desc||''}</div>
+        ${consultNote}
         <div class="product-stars">${stars}<span style="font-size:11px;color:var(--muted);margin-left:4px;">(${p.reviews})</span></div>
         <div class="product-price-row">
           <div>
@@ -2827,12 +2866,7 @@ function renderProductCard(p) {
           </div>
         </div>
         <div class="product-actions">
-          <button class="buy-now-btn" onclick="event.stopPropagation();addToCart(${p.id});showPage('cart')">
-            <i class="fas fa-bolt"></i> Buy Now
-          </button>
-          <button class="add-to-cart-btn" onclick="event.stopPropagation();addToCart(${p.id})" title="Add to basket">
-            <i class="fas fa-basket-shopping"></i>
-          </button>
+          ${actionsHtml}
         </div>
       </div>
     </div>
@@ -2979,6 +3013,10 @@ function updateToyPriceLabel(el) {
 function addToCart(idOrObj) {
   const p = typeof idOrObj === 'object' ? idOrObj : ALL_PRODUCTS[idOrObj];
   if (!p) return;
+  if (p.requiresConsult) {
+    requestPrivateConsult(p.id);
+    return;
+  }
   const exists = cart.find(i => i.id === p.id);
   if (exists) exists.qty++;
   else cart.push({ ...p, qty: 1 });
@@ -2988,6 +3026,28 @@ function addToCart(idOrObj) {
   const badge = document.getElementById('cartBadge');
   badge.style.transform = 'scale(1.6)';
   setTimeout(() => badge.style.transform = 'scale(1)', 300);
+}
+
+function requestPrivateConsult(id) {
+  const p = ALL_PRODUCTS[id];
+  if (!p) return;
+  requestedConsultProduct = {
+    id: p.id,
+    name: p.name,
+    price: p.price
+  };
+  document.getElementById('productModal')?.classList.remove('show');
+  showPage('booking');
+  setTimeout(() => {
+    const msg = document.getElementById('bMessage');
+    const topic = document.getElementById('bTopic');
+    if (topic) topic.value = 'Private pregnancy care';
+    if (msg && !msg.value.includes(p.name)) {
+      msg.value = `Private consultation request for ${p.name} (listed at KES ${p.price.toLocaleString()}).`;
+    }
+    document.getElementById('page-booking')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 120);
+  showToast('Private consultation required before payment or delivery.');
 }
 
 function updateCartBadge() {
@@ -3213,7 +3273,8 @@ function goToDetailsStep() {
   document.getElementById('bstep3').classList.add('active');
 
   const dateStr = selectedDate.toLocaleDateString('en-KE', { weekday:'long', month:'long', day:'numeric' });
-  document.getElementById('bookingSummaryLabel').textContent = `${dateStr} at ${selectedTime} · KES 799`;
+  const productContext = requestedConsultProduct ? ` - ${requestedConsultProduct.name}` : '';
+  document.getElementById('bookingSummaryLabel').textContent = `${dateStr} at ${selectedTime} - KES 799${productContext}`;
 }
 
 function prevMonth() {
@@ -3242,6 +3303,10 @@ async function submitBooking(e) {
   if (!email.includes('@')) { showToast('Please enter a valid email', true); return; }
 
   const dateStr = selectedDate ? selectedDate.toLocaleDateString('en-KE', { weekday:'long', month:'long', day:'numeric' }) : 'your selected date';
+  const consultContext = requestedConsultProduct
+    ? `Requested product: ${requestedConsultProduct.name} (listed at KES ${requestedConsultProduct.price.toLocaleString()}). Provider review required before any medicine payment or delivery.`
+    : '';
+  const bookingMessage = [message, consultContext].filter(Boolean).join(' ');
   const button = e?.currentTarget;
   setButtonBusy(button, true, 'Sending invoice...');
   try {
@@ -3253,7 +3318,7 @@ async function submitBooking(e) {
       preferredTime: selectedTime || '',
       consultationType,
       topic,
-      message
+      message: bookingMessage
     });
     showSuccess('Invoice Sent!', `A Paystack consultation invoice for KES 799 has been sent to ${email}. You can complete the appointment time in Calendly.`);
     document.getElementById('calendlyPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3440,10 +3505,41 @@ function openProductModal(id) {
   const stars = Array.from({length:5},(_,i)=>`<i class="fas fa-star" style="color:${i<starFill?'#FFC107':'#E0E0E0'};"></i>`).join('');
   const discount = p.oldPrice ? Math.round((1-p.price/p.oldPrice)*100) : 0;
   const safeName = (p.name||'').replace(/"/g,'&quot;');
+  const galleryHtml = Array.isArray(p.gallery) && p.gallery.length
+    ? `<div class="consult-gallery">${p.gallery.map(src => `<img src="${src}" alt="${safeName} option" loading="lazy" onerror="imgFallback(this)">`).join('')}</div>`
+    : '';
+  const noticeHtml = p.medicalNotice
+    ? `<div class="consult-gated-note"><i class="fas fa-user-doctor"></i><span>${p.medicalNotice}</span></div>`
+    : '';
+  const fulfillmentText = p.requiresConsult
+    ? 'Private provider review required before payment or delivery'
+    : 'Same-day Nairobi &middot; 48hr Kenya-wide &middot; Plain packaging';
+  const modalActions = p.requiresConsult ? `
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:18px;" onclick="requestPrivateConsult(${p.id})">
+        <i class="fas fa-user-doctor"></i> ${p.ctaLabel || 'Request private consult'}
+      </button>
+    ` : `
+      <div class="pm-qty">
+        <div style="display:flex;align-items:center;gap:8px;border:2px solid var(--border);border-radius:var(--radius-full);padding:4px 12px;">
+          <button style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--text);" onclick="changeModalQty(-1)">&minus;</button>
+          <span id="modalQty" style="font-size:16px;font-weight:700;min-width:28px;text-align:center;">1</span>
+          <button style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--text);" onclick="changeModalQty(1)">+</button>
+        </div>
+        <button class="btn-primary" style="flex:1;justify-content:center;" onclick="addModalProductToCart(${p.id})">
+          <i class="fas fa-cart-plus"></i> Add to Cart
+        </button>
+      </div>
+    `;
+  const expertAction = p.requiresConsult ? '' : `
+      <button class="btn-outline" style="width:100%;justify-content:center;" onclick="document.getElementById('productModal').classList.remove('show');showPage('booking')">
+        <i class="fas fa-user-doctor"></i> Ask a Health Expert
+      </button>
+    `;
   document.getElementById('productModalInner').innerHTML = `
     <button class="pm-close" onclick="document.getElementById('productModal').classList.remove('show')"><i class="fas fa-times"></i></button>
     <div class="pm-img">
       <img src="${p.img}" alt="${safeName}" loading="lazy" onerror="imgFallback(this)">
+      ${galleryHtml}
     </div>
     <div class="pm-body">
       <div class="pm-cat">${p.cat} ${p.badge?`<span class="tag tag-blue" style="margin-left:6px;">${p.badge}</span>`:''}</div>
@@ -3454,23 +3550,13 @@ function openProductModal(id) {
         ${p.oldPrice?`<span style="font-size:15px;color:var(--muted2);text-decoration:line-through;">KES ${p.oldPrice.toLocaleString()}</span><span class="tag" style="background:#FFEBEE;color:#C62828;">${discount}% OFF</span>`:''}
       </div>
       <div class="pm-desc">${p.desc || 'Premium quality sexual health product. Discreetly delivered in plain packaging.'}</div>
+      ${noticeHtml}
       <div style="display:flex;align-items:center;gap:10px;background:var(--blue-pale);border-radius:var(--radius-sm);padding:12px;">
         <i class="fas fa-truck" style="color:var(--blue);"></i>
-        <span style="font-size:13px;font-weight:600;color:var(--blue-dark);">Same-day Nairobi · 48hr Kenya-wide · Plain packaging</span>
+        <span style="font-size:13px;font-weight:600;color:var(--blue-dark);">${fulfillmentText}</span>
       </div>
-      <div class="pm-qty">
-        <div style="display:flex;align-items:center;gap:8px;border:2px solid var(--border);border-radius:var(--radius-full);padding:4px 12px;">
-          <button style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--text);" onclick="changeModalQty(-1)">−</button>
-          <span id="modalQty" style="font-size:16px;font-weight:700;min-width:28px;text-align:center;">1</span>
-          <button style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--text);" onclick="changeModalQty(1)">+</button>
-        </div>
-        <button class="btn-primary" style="flex:1;justify-content:center;" onclick="addModalProductToCart(${p.id})">
-          <i class="fas fa-cart-plus"></i> Add to Cart
-        </button>
-      </div>
-      <button class="btn-outline" style="width:100%;justify-content:center;" onclick="document.getElementById('productModal').classList.remove('show');showPage('booking')">
-        <i class="fas fa-user-doctor"></i> Ask a Health Expert
-      </button>
+      ${modalActions}
+      ${expertAction}
     </div>
   `;
   document.getElementById('productModal').classList.add('show');
@@ -3485,6 +3571,11 @@ function changeModalQty(d) {
 function addModalProductToCart(id) {
   const p = ALL_PRODUCTS[id];
   if (!p) return;
+  if (p.requiresConsult) {
+    modalQty = 1;
+    requestPrivateConsult(id);
+    return;
+  }
   for (let i = 0; i < modalQty; i++) addToCart(id);
   document.getElementById('productModal').classList.remove('show');
   modalQty = 1;
@@ -3536,7 +3627,7 @@ function liveSearch(q) {
 function renderEmergencyGrid() {
   const grid = document.getElementById('emergencyProductsGrid');
   if (!grid) return;
-  const emergencyProds = healthProducts.filter(p => p.cat === 'Emergency' || p.cat === 'HIV Prevention' || p.cat === 'STI Testing');
+  const emergencyProds = healthProducts.filter(p => p.requiresConsult || p.cat === 'Emergency' || p.cat === 'HIV Prevention' || p.cat === 'STI Testing');
   grid.innerHTML = emergencyProds.map(p => renderProductCard(p)).join('');
 }
 
