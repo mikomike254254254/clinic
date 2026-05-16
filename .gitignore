@@ -8,3 +8,5 @@ cat_test.html
 debug_*.js
 eroskenya_products.json
 eroskenya_scraper.*
+
+.vercel
