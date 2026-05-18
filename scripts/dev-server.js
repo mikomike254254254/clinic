@@ -7,6 +7,36 @@ const { URL } = require('node:url');
 const ROOT = path.resolve(__dirname, '..');
 const API_DIR = path.join(ROOT, 'api');
 const PORT = Number(process.env.PORT || 3000);
+const ENV_FILES = ['.env.local', '.env'];
+
+function loadLocalEnv() {
+  for (const fileName of ENV_FILES) {
+    const filePath = path.join(ROOT, fileName);
+    if (!fs.existsSync(filePath)) continue;
+
+    const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith('#')) continue;
+      const separator = line.indexOf('=');
+      if (separator <= 0) continue;
+
+      const key = line.slice(0, separator).trim();
+      if (!key || process.env[key]) continue;
+
+      let value = line.slice(separator + 1).trim();
+      if (
+        (value.startsWith('"') && value.endsWith('"')) ||
+        (value.startsWith("'") && value.endsWith("'"))
+      ) {
+        value = value.slice(1, -1);
+      }
+      process.env[key] = value;
+    }
+  }
+}
+
+loadLocalEnv();
 
 const MIME_TYPES = {
   '.css': 'text/css; charset=utf-8',

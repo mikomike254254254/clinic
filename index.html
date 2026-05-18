@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Sexual Health Kenya | Discreet Sexual Wellness, Adult Toys & Private Consults</title>
-<meta name="description" content="Sexual Health Kenya offers discreet sexual wellness shopping, body-safe adult toys, emergency contraception, private consultations, and educational guides for informed, stigma-free choices.">
+<title>Sexual Health Kenya | Abortion Pills, Emergency Pregnancy Care, Adult Toys & Gynecologist Consults</title>
+<meta name="description" content="Buy abortion pills, emergency pregnancy-care products, and body-safe adult toys with discreet checkout in Kenya. Book private gynecologist consultations, pay securely with Paystack, and shop with plain-packaging delivery.">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:title" content="Sexual Health Kenya | Discreet Sexual Wellness, Adult Toys & Private Consults">
-<meta property="og:description" content="Shop discreetly, learn confidently, and book private support across Kenya with body-safe adult wellness products, consultations, and expert guides.">
+<meta property="og:title" content="Sexual Health Kenya | Abortion Pills, Emergency Pregnancy Care, Adult Toys & Gynecologist Consults">
+<meta property="og:description" content="Directly order emergency pregnancy-care products, shop body-safe pleasure products, and pay upfront for private gynecologist consultations in Kenya with discreet delivery and secure checkout.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sexual Health Kenya">
 <meta property="og:image" content="assets/branding/logo-360.png">
@@ -34,13 +34,14 @@
   "url": "https://clinic-edipay.vercel.app",
   "logo": "assets/branding/logo-360.png",
   "email": "sexualhealthkenya@proton.me",
-  "description": "Discreet sexual wellness shopping, private consultations, and educational guidance for informed adult health choices in Kenya.",
+  "description": "Discreet pregnancy-care shopping, adult wellness products, private gynecologist consultations, and educational guidance for informed adult health choices in Kenya.",
   "areaServed": "Kenya",
   "knowsAbout": [
     "Sexual wellness",
     "Body-safe adult toys",
-    "Private consultations",
+    "Private gynecologist consultations",
     "Emergency contraception",
+    "Abortion pill information",
     "Educational pregnancy-care guidance"
   ]
 }
@@ -415,14 +416,14 @@ input,select,textarea{font-family:'Nunito',sans-serif;}
 .product-img{height:220px;overflow:hidden;position:relative;}
 .product-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
 .product-card:hover .product-img img{transform:scale(1.07);}
-.product-badges{position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap;}
+.product-badges{position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 58px);z-index:2;}
 .product-badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:var(--radius-full);}
 .pb-sale{background:#E53935;color:#fff;}
 .pb-new{background:var(--blue);color:#fff;}
 .pb-bestseller{background:var(--gold);color:#333;}
 .pb-discreet{background:#212121;color:#fff;}
-.product-wishlist{position:absolute;top:10px;right:10px;width:32px;height:32px;background:rgba(255,255,255,.9);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--muted);transition:all .2s;}
-.product-wishlist:hover,.product-wishlist.active{color:var(--pink);background:#fff;}
+.product-wishlist{position:absolute;top:10px;right:10px;width:36px;height:36px;background:rgba(255,255,255,.94);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;color:var(--muted);transition:all .22s;box-shadow:0 10px 26px rgba(8,47,103,.16);z-index:3;}
+.product-wishlist:hover,.product-wishlist.active{color:var(--pink);background:#fff;transform:translateY(-2px) scale(1.04);box-shadow:0 14px 30px rgba(233,30,99,.22);}
 .product-body{padding:18px;}
 .product-cat{font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;}
 .product-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.35;}
@@ -432,8 +433,10 @@ input,select,textarea{font-family:'Nunito',sans-serif;}
 .product-price{font-size:19px;font-weight:800;color:var(--blue-dark);}
 .product-price-old{font-size:13px;color:var(--muted2);text-decoration:line-through;}
 .product-actions{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;}
-.buy-now-btn{background:var(--blue);color:#fff;border:none;padding:10px 0;border-radius:var(--radius-full);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;}
-.buy-now-btn:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:0 4px 14px rgba(21,101,192,.35);}
+.buy-now-btn{background:linear-gradient(135deg,#0C3E84,#1565C0 54%,#2A8BFF);color:#fff;border:none;padding:10px 0;border-radius:var(--radius-full);font-size:13px;font-weight:800;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 12px 24px rgba(10,63,132,.24);}
+.buy-now-btn::before{content:"";position:absolute;inset:-1px;transform:translateX(-120%);background:linear-gradient(110deg,transparent 0%,rgba(255,255,255,.12) 42%,rgba(255,255,255,.42) 50%,rgba(255,255,255,.12) 58%,transparent 100%);transition:transform .45s ease;z-index:-1;}
+.buy-now-btn:hover{transform:translateY(-2px) scale(1.01);box-shadow:0 18px 34px rgba(10,63,132,.34);filter:saturate(1.08);}
+.buy-now-btn:hover::before{transform:translateX(115%);}
 .add-to-cart-btn{background:var(--blue-pale);color:var(--blue);border:2px solid var(--border2);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:all .2s;flex-shrink:0;}
 .add-to-cart-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue);transform:scale(1.1);}
 
@@ -1163,6 +1166,21 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
   box-shadow:0 10px 20px rgba(255,255,255,.14);
 }
 .mbn-label{font-size:10px;font-weight:700;color:rgba(255,255,255,.62);transition:color .2s;}
+#mbn-toys .mbn-icon{
+  background:linear-gradient(180deg,rgba(190,24,93,.22),rgba(127,29,29,.18));
+  color:#FFD7E7;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+#mbn-toys .mbn-label{color:rgba(255,182,206,.76);}
+#mbn-toys.active .mbn-icon{
+  background:linear-gradient(135deg,#FDE7EF,#FFFFFF 48%,#FFD3E3);
+  color:#8E143F;
+  box-shadow:0 12px 24px rgba(233,30,99,.28);
+}
+#mbn-toys.active .mbn-label{
+  color:#FFB6D0;
+  text-shadow:0 0 14px rgba(255,122,171,.28);
+}
 .mbn-cart-badge{
   position:absolute;top:-4px;right:-4px;
   background:#fff;color:#05070B;
@@ -1179,6 +1197,8 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
   .mobile-bottom-nav{display:block;}
   .whatsapp-float{left:16px;bottom:106px;}
   .back-to-top{right:16px;bottom:106px;}
+  .wish-panel{right:16px;bottom:126px;}
+  .wish-drawer{width:min(320px,calc(100vw - 32px));max-height:300px;}
 
   /* Give pages bottom breathing room for bottom nav */
   .page.active{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));}
@@ -1875,11 +1895,11 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
         <div class="adoption-banner-icon"><i class="fas fa-shield-heart" style="font-size:28px;color:#fff;"></i></div>
         <div class="adoption-banner-text">
           <h3>Emergency &amp; Pregnancy Care</h3>
-          <p>Emergency contraception, misoprostol and mifepristone can all be added to cart directly with discreet checkout and plain-packaging delivery. Private support is still available if a buyer wants extra guidance before ordering.</p>
+          <p>Emergency contraception, abortion pills, misoprostol, and mifepristone can all be bought directly in-store with discreet checkout, plain-packaging delivery, and optional WhatsApp support before or after ordering.</p>
         </div>
         <div class="adoption-banner-actions">
-          <button class="btn-white" onclick="filterAndGoShop('Emergency')"><i class="fas fa-pills"></i> Shop care options</button>
-          <button class="btn-hero-ghost" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);color:#fff;padding:12px 22px;border-radius:var(--radius-full);font-size:14px;font-weight:700;cursor:pointer;" onclick="openSupportWhatsApp('Hi SHK, I want help choosing pregnancy-care products.')"><i class="fab fa-whatsapp"></i> WhatsApp support</button>
+          <button class="btn-white" onclick="filterAndGoShop('Emergency')"><i class="fas fa-cart-shopping"></i> Buy direct now</button>
+          <button class="btn-hero-ghost" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);color:#fff;padding:12px 22px;border-radius:var(--radius-full);font-size:14px;font-weight:700;cursor:pointer;" onclick="openSupportWhatsApp('Hi SHK, I want help choosing pregnancy-care products before I place my order.')"><i class="fab fa-whatsapp"></i> WhatsApp support</button>
         </div>
       </div>
       <details class="medical-info">
@@ -2910,8 +2930,8 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
   <div class="page-hero">
     <div class="container">
       <div class="breadcrumb"><span onclick="showPage('home')" style="cursor:pointer;color:rgba(255,255,255,.6);">Home</span><i class="fas fa-chevron-right"></i><span>Consultation</span></div>
-      <h1>Book a Health Consultation</h1>
-      <p>Private, professional sexual health guidance from licensed experts</p>
+      <h1>Book a Private Gynecologist Consultation</h1>
+      <p>Confidential gynecologist and sexual wellness guidance for contraception, pregnancy care, treatment planning, and discreet follow-up in Kenya</p>
     </div>
   </div>
   <div style="background:var(--bg);padding:50px 0 70px;">
@@ -2930,13 +2950,19 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
             </div>
           </div>
           <h2 style="font-family:'Outfit',sans-serif;font-weight:800;font-size:28px;margin-bottom:14px;">Private. Professional. Judgment-Free.</h2>
-          <p style="font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:28px;">Our licensed sexual health professionals provide confidential guidance on contraception, STI testing, sexual dysfunction, relationship health, and more.</p>
+          <p style="font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:18px;">Our licensed sexual health and gynecologist-led care team provides confidential guidance on contraception, abortion pill questions, STI testing, fertility, intimate wellness, and treatment next steps.</p>
+          <div class="consult-gated-note" style="margin-bottom:28px;">
+            <i class="fas fa-circle-check"></i>
+            <span>The KES 799 consultation fee is paid upfront through Paystack, includes a receipt by email, and becomes part of your clinician-guided treatment planning and follow-up support.</span>
+          </div>
           <div class="booking-features">
             <div class="bf-item"><i class="fas fa-video"></i> Secure video or phone consultations</div>
-            <div class="bf-item"><i class="fas fa-user-doctor"></i> Licensed Kenyan health professionals</div>
-            <div class="bf-item"><i class="fas fa-file-medical"></i> Follow-up prescription if needed</div>
-            <div class="bf-item"><i class="fas fa-shield-heart"></i> Completely confidential — no records shared</div>
+            <div class="bf-item"><i class="fas fa-user-doctor"></i> Licensed Kenyan health professionals and gynecologist support</div>
+            <div class="bf-item"><i class="fas fa-file-medical"></i> Follow-up prescription or treatment plan if needed</div>
+            <div class="bf-item"><i class="fas fa-shield-heart"></i> Completely confidential - no records shared</div>
             <div class="bf-item"><i class="fas fa-pills"></i> Product recommendations included</div>
+            <div class="bf-item"><i class="fas fa-receipt"></i> Paystack receipt sent to your email after payment</div>
+            <div class="bf-item"><i class="fab fa-whatsapp"></i> WhatsApp voice notes welcome for private follow-up</div>
           </div>
 
           <div style="background:var(--white);border-radius:var(--radius-lg);padding:22px;border:1px solid var(--border);margin-top:28px;">
@@ -2949,6 +2975,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
               <span class="chip">Fertility</span>
               <span class="chip">LGBTQ+ Health</span>
               <span class="chip">Pregnancy</span>
+              <span class="chip">Gynecologist Review</span>
               <span class="chip">Relationship Counseling</span>
             </div>
           </div>
@@ -3039,6 +3066,8 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
                   <option>STI Testing & Treatment</option>
                   <option>Emergency Contraception</option>
                   <option>Private pregnancy care</option>
+                  <option>Abortion pill support</option>
+                  <option>Online gynecologist consultation</option>
                   <option>Sexual Health General</option>
                   <option>Relationship & Sexual Wellness</option>
                 </select>
@@ -3057,7 +3086,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
                   </div>
                   <div style="text-align:right;font-size:12px;opacity:.75;">
                     <div>M-Pesa / Card</div>
-                    <div>Paid at confirmation</div>
+                    <div>Paid upfront before Calendly</div>
                   </div>
                 </div>
               </div>
@@ -3067,7 +3096,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
               </label>
 
               <button class="btn-primary" style="width:100%;justify-content:center;font-size:16px;padding:16px;" onclick="submitBooking(event)">
-                <i class="fas fa-file-invoice"></i> Email Paystack Invoice – KES 799
+                <i class="fas fa-lock"></i> Pay Upfront with Paystack - KES 799
               </button>
             </div>
           </div>
@@ -3110,7 +3139,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
       <div class="contact-layout">
         <div class="contact-info-card">
           <h3>We're Here for You</h3>
-          <p>Whether you have a product question, need advice, or want to book a consultation — reach out through any of the channels below. All communications are handled with complete confidentiality.</p>
+          <p>Whether you have a product question, need advice, or want to book a consultation - reach out through any of the channels below. All communications are handled with complete confidentiality, and you can use WhatsApp voice notes if typing is uncomfortable.</p>
           <div class="contact-detail">
             <div class="cd-icon"><i class="fas fa-envelope"></i></div>
             <div>
@@ -3150,37 +3179,42 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label">First Name</label>
-                <input class="form-input" type="text" placeholder="First name">
+                <input class="form-input" type="text" placeholder="First name" id="cFirstName">
               </div>
               <div class="form-group">
                 <label class="form-label">Last Name</label>
-                <input class="form-input" type="text" placeholder="Last name">
+                <input class="form-input" type="text" placeholder="Last name" id="cLastName">
               </div>
             </div>
             <div class="form-group">
               <label class="form-label">Email Address *</label>
-              <input class="form-input" type="email" placeholder="your@email.com">
+              <input class="form-input" type="email" placeholder="your@email.com" id="cEmail">
             </div>
             <div class="form-group">
               <label class="form-label">Subject</label>
-              <select class="form-select">
+              <select class="form-select" id="cSubject">
                 <option>General Inquiry</option>
                 <option>Order Support</option>
                 <option>Product Question</option>
                 <option>Consultation Booking</option>
+                <option>Abortion Pill Support</option>
+                <option>Gynecologist Consultation</option>
                 <option>Privacy Concern</option>
                 <option>Feedback</option>
               </select>
             </div>
             <div class="form-group">
               <label class="form-label">Message *</label>
-              <textarea class="form-input" rows="5" placeholder="How can we help you?"></textarea>
+              <textarea class="form-input" rows="5" placeholder="How can we help you?" id="cMessage"></textarea>
             </div>
             <label class="privacy-check">
-              <input type="checkbox"> I agree my message is handled with complete confidentiality
+              <input type="checkbox" id="cPrivacy"> I agree my message is handled with complete confidentiality
             </label>
-            <button class="btn-primary" style="width:100%;justify-content:center;font-size:15px;padding:15px;" onclick="submitContact()">
+            <button class="btn-primary" style="width:100%;justify-content:center;font-size:15px;padding:15px;" onclick="submitContact('email')">
               <i class="fas fa-paper-plane"></i> Send Message Securely
+            </button>
+            <button class="btn-outline" style="width:100%;justify-content:center;font-size:15px;padding:15px;margin-top:10px;" onclick="submitContact('whatsapp')">
+              <i class="fab fa-whatsapp"></i> Send WhatsApp Voice Note or Chat
             </button>
           </div>
         </div>
@@ -3368,6 +3402,7 @@ function imgFallback(el) {
   }
 }
 
+
 /* ==========================================
    DATA
 ========================================== */
@@ -3388,6 +3423,8 @@ const healthProducts = [
   { id: 2, name: 'Misoprostol Generic', cat: 'Emergency', price: 1699, oldPrice: null, rating: 4.6, reviews: 94, badge: 'Generic', img: '/assets/products/miso-generic.png', gallery: ['/assets/products/miso-generic.png','/assets/products/miso2.png','/assets/products/miso.png'], requiresConsult: false, sourceName: 'SHK Direct', sourceUrl: '#', medicalNotice: 'Medication abortion is not emergency contraception. Read the included product information carefully before use.', desc: 'Generic misoprostol option for buyers who want a lower-price direct checkout choice with discreet packaging.' },
   { id: 3, name: 'Mifepristone Original', cat: 'Emergency', price: 2500, oldPrice: null, rating: 4.7, reviews: 88, badge: 'Direct', img: '/assets/products/msso.jpeg', gallery: ['/assets/products/msso.jpeg','/assets/products/mesoo.jpeg','/assets/products/mesoo-generic.jpeg'], requiresConsult: false, sourceName: 'SHK Direct', sourceUrl: '#', medicalNotice: 'Mifepristone is not the same as Plan B or other morning-after pills. Read the included product information carefully before use.', desc: 'Original mifepristone listing available inside the standard health-shop checkout flow with discreet delivery.' },
   { id: 4, name: 'Mifepristone Generic', cat: 'Emergency', price: 1700, oldPrice: null, rating: 4.5, reviews: 71, badge: 'Generic', img: '/assets/products/mesoo-generic.jpeg', gallery: ['/assets/products/mesoo-generic.jpeg','/assets/products/mesoo.jpeg','/assets/products/msso.jpeg'], requiresConsult: false, sourceName: 'SHK Direct', sourceUrl: '#', medicalNotice: 'Mifepristone is not the same as Plan B or other morning-after pills. Read the included product information carefully before use.', desc: 'Generic mifepristone option with direct checkout, plain-packaging delivery and optional private support over WhatsApp.' },
+  { id: 25, name: 'Postinor-2 Emergency Contraception', cat: 'Emergency', price: 950, oldPrice: null, rating: 4.8, reviews: 214, badge: 'Direct', img: placeholderImageFor({ label: 'Postinor-2 Emergency Contraception', category: 'Emergency' }), gallery: [placeholderImageFor({ label: 'Postinor-2 Front', category: 'Emergency' }), placeholderImageFor({ label: 'Morning After Support', category: 'Emergency' })], requiresConsult: false, buyLabel: 'Buy Direct', sourceName: 'SHK Direct', sourceUrl: '#', medicalNotice: 'Emergency contraception works best as soon as possible after unprotected sex and is different from medication abortion products.', desc: 'Morning-after pill listing for direct discreet checkout with plain packaging and optional WhatsApp support if you need help placing your order.' },
+  { id: 26, name: 'Levonorgestrel Morning-After Pill', cat: 'Emergency', price: 899, oldPrice: null, rating: 4.7, reviews: 173, badge: 'Direct', img: placeholderImageFor({ label: 'Levonorgestrel Morning-After Pill', category: 'Emergency' }), gallery: [placeholderImageFor({ label: 'Levonorgestrel Direct Order', category: 'Emergency' }), placeholderImageFor({ label: 'Emergency Contraception Pack', category: 'Emergency' })], requiresConsult: false, buyLabel: 'Buy Direct', sourceName: 'SHK Direct', sourceUrl: '#', medicalNotice: 'This listing is for emergency contraception, not abortion pills. Use as directed on the pack and seek support if you are unsure which product you need.', desc: 'Lower-cost levonorgestrel emergency contraception option for buyers who want direct Paystack checkout and discreet nationwide delivery.' },
 
   // ===== pH BALANCING & ODOR CONTROL =====
   { id: 5, name: 'Vagisil PH Balance Intimate Wash 250ml', cat: 'pH & Odor Control', price: 1450, oldPrice: null, rating: 4.6, reviews: 238, badge: 'Jumia Ref', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/08/7476723/1.jpg?3926', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/catalog/?q=Vagisil%20PH%20Balance%20Intimate%20Wash%20250ml', desc: 'pH-focused intimate wash for daily external cleansing and freshness. Gentle store copy based on Jumia-referenced feminine wash listings.' },
@@ -3511,7 +3548,7 @@ const faqs = [
   { q: 'Is my order completely discreet?', a: 'Yes. All orders are shipped in plain, unmarked packaging with no product descriptions. Your bank/M-Pesa statement will read "SHK Wellness" — nothing identifying.' },
   { q: 'How fast do you deliver?', a: 'Nairobi: same-day delivery (orders before 12pm). Rest of Kenya: 24–48 hours via express courier. Discreet delivery available nationwide.' },
   { q: 'Are your health products authentic?', a: 'Absolutely. All products are sourced from licensed pharmaceutical distributors and manufacturers. We are registered with the Pharmacy and Poisons Board of Kenya.' },
-  { q: 'What happens in a consultation?', a: 'A one-on-one session with a licensed health professional via video or phone. You discuss your health concerns confidentially. The KES 799 fee covers a 45-minute session and includes follow-up recommendations.' },
+  { q: 'What happens in a consultation?', a: 'A one-on-one session with a licensed health professional or gynecologist support team via video or phone. You discuss your health concerns confidentially, pay the KES 799 fee upfront through Paystack, and receive follow-up recommendations plus a receipt by email.' },
   { q: 'Can I return products?', a: 'Sealed, unopened health & wellness products can be returned within 7 days. For hygiene reasons, opened products cannot be returned. Consultation fees are non-refundable after session.' },
   { q: 'Which payment methods do you accept?', a: 'M-Pesa, Visa, Mastercard and bank transfer. All payments are processed securely through PCI-DSS certified gateways.' },
 ];
@@ -3659,13 +3696,14 @@ function renderProductCard(p) {
   const isWished = wishlist.includes(p.id);
   const safeName = (p.name||'').replace(/"/g, '&quot;');
   const consultNote = p.requiresConsult ? `<div class="consult-gated-note"><i class="fas fa-user-doctor"></i><span>Provider review required before payment or delivery.</span></div>` : '';
+  const buyLabel = p.buyLabel || (p.cat === 'Emergency' ? 'Buy Direct' : 'Buy Now');
   const actionsHtml = p.requiresConsult ? `
           <button class="buy-now-btn" style="grid-column:1/-1;" onclick="event.stopPropagation();requestPrivateConsult(${p.id})">
             <i class="fas fa-user-doctor"></i> ${p.ctaLabel || 'Request private consult'}
           </button>
         ` : `
           <button class="buy-now-btn" onclick="event.stopPropagation();addToCart(${p.id});showPage('cart')">
-            <i class="fas fa-bolt"></i> Buy Now
+            <i class="fas fa-bolt"></i> ${buyLabel}
           </button>
           <button class="add-to-cart-btn" onclick="event.stopPropagation();addToCart(${p.id})" title="Add to basket">
             <i class="fas fa-basket-shopping"></i>
@@ -3676,7 +3714,7 @@ function renderProductCard(p) {
       <div class="product-img" onclick="openProductModal(${p.id})" style="cursor:pointer;">
         <img src="${p.img}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer" data-category="${p.cat}" data-label="${safeName}" onerror="imgFallback(this)">
         <div class="product-badges">${badgeHtml}<span class="product-badge pb-discreet" style="background:#1565C0;font-size:10px;"><i class="fas fa-lock" style="font-size:9px;"></i> Discreet</span></div>
-        <button class="product-wishlist ${isWished?'active':''}" onclick="event.stopPropagation();toggleWishlist(${p.id},this)">
+        <button class="product-wishlist ${isWished?'active':''}" data-pid="${p.id}" onclick="event.stopPropagation();toggleWishlist(${p.id},this)">
           <i class="${isWished?'fas':'far'} fa-heart"></i>
         </button>
       </div>
@@ -3868,9 +3906,9 @@ function requestPrivateConsult(id) {
   setTimeout(() => {
     const msg = document.getElementById('bMessage');
     const topic = document.getElementById('bTopic');
-    if (topic) topic.value = 'Private pregnancy care';
+    if (topic) topic.value = 'Online gynecologist consultation';
     if (msg && !msg.value.includes(p.name)) {
-      msg.value = `Private consultation request for ${p.name} (listed at KES ${p.price.toLocaleString()}).`;
+      msg.value = `Private consultation request for ${p.name} (listed at KES ${p.price.toLocaleString()}). Please help me understand the correct option and next treatment steps.`;
     }
     document.getElementById('page-booking')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, 120);
@@ -3964,7 +4002,7 @@ function renderCart() {
           <div class="checkout-form">
             <div class="email-note">
               <i class="fas fa-info-circle"></i>
-              <span>Checkout is processed securely through Paystack. Your order confirmation goes to the email below.</span>
+              <span>Checkout is processed securely through Paystack. A discreet receipt and order confirmation go to the email below.</span>
             </div>
             <div class="form-group">
               <label class="form-label">Email Address *</label>
@@ -4113,6 +4151,29 @@ function nextMonth() {
   renderCalendar();
 }
 
+function storePendingConsultation(payload) {
+  localStorage.setItem('shkPendingConsultation', JSON.stringify(payload));
+}
+
+function restorePendingConsultation() {
+  const raw = localStorage.getItem('shkPendingConsultation');
+  if (!raw) return;
+  try {
+    const saved = JSON.parse(raw);
+    if (saved.name) document.getElementById('bName').value = saved.name;
+    if (saved.email) document.getElementById('bEmail').value = saved.email;
+    if (saved.phone) document.getElementById('bPhone').value = saved.phone;
+    if (saved.consultationType) document.getElementById('bType').value = saved.consultationType;
+    if (saved.topic) document.getElementById('bTopic').value = saved.topic;
+    if (saved.message) document.getElementById('bMessage').value = saved.message;
+    if (saved.preferredDate || saved.preferredTime) {
+      document.getElementById('bookingSummaryLabel').textContent = `${saved.preferredDate || 'Preferred date'} at ${saved.preferredTime || 'Flexible'} - KES 799`;
+    }
+  } catch {
+    localStorage.removeItem('shkPendingConsultation');
+  }
+}
+
 /* ==========================================
    FORM SUBMISSIONS
 ========================================== */
@@ -4135,23 +4196,24 @@ async function submitBooking(e) {
     ? `Requested product: ${requestedConsultProduct.name} (listed at KES ${requestedConsultProduct.price.toLocaleString()}). Provider review required before any medicine payment or delivery.`
     : '';
   const bookingMessage = [message, consultContext].filter(Boolean).join(' ');
+  const payload = {
+    name,
+    email,
+    phone,
+    preferredDate: dateStr,
+    preferredTime: selectedTime || '',
+    consultationType,
+    topic,
+    message: bookingMessage
+  };
   const button = e?.currentTarget;
-  setButtonBusy(button, true, 'Sending invoice...');
+  setButtonBusy(button, true, 'Opening Paystack...');
   try {
-    await postJson('/api/create-consultation-invoice', {
-      name,
-      email,
-      phone,
-      preferredDate: dateStr,
-      preferredTime: selectedTime || '',
-      consultationType,
-      topic,
-      message: bookingMessage
-    });
-    showSuccess('Invoice Sent!', `A Paystack consultation invoice for KES 799 has been sent to ${email}. You can complete the appointment time in Calendly.`);
-    document.getElementById('calendlyPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const checkout = await postJson('/api/create-consultation-invoice', payload);
+    storePendingConsultation(payload);
+    window.location.href = checkout.authorizationUrl;
   } catch (error) {
-    const message = error.message || 'Unable to send invoice right now';
+    const message = error.message || 'Unable to open consultation payment right now';
     if (/Paystack is not configured/i.test(message)) {
       showToast('Consultation payment is still being finalized. Opening WhatsApp support now.', true);
       openSupportWhatsApp(`Hi SHK, I want to book a consultation.\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nPreferred date: ${dateStr}\nPreferred time: ${preferredTimeLabel}\nTopic: ${topic || consultationType || 'Private consultation'}\nNotes: ${bookingMessage || 'Please help me complete the booking.'}`);
@@ -4195,8 +4257,38 @@ async function submitCheckout(e) {
   }
 }
 
-function submitContact() {
-  showToast('Message sent! We\'ll respond within 24 hours.'); 
+function submitContact(channel = 'email') {
+  const firstName = document.getElementById('cFirstName')?.value.trim() || '';
+  const lastName = document.getElementById('cLastName')?.value.trim() || '';
+  const email = document.getElementById('cEmail')?.value.trim() || '';
+  const subject = document.getElementById('cSubject')?.value || 'General Inquiry';
+  const message = document.getElementById('cMessage')?.value.trim() || '';
+  const privacy = document.getElementById('cPrivacy')?.checked;
+
+  if (!email || !email.includes('@')) { showToast('Please enter a valid email', true); return; }
+  if (!message) { showToast('Please enter your message', true); return; }
+  if (!privacy) { showToast('Please confirm the privacy note', true); return; }
+
+  const fullName = [firstName, lastName].filter(Boolean).join(' ') || 'Private client';
+  const supportBody = [
+    `Name: ${fullName}`,
+    `Email: ${email}`,
+    `Subject: ${subject}`,
+    '',
+    message,
+    '',
+    'Reply requested from Sexual Health Kenya private support.'
+  ].join('\n');
+
+  if (channel === 'whatsapp') {
+    openSupportWhatsApp(`Hi SHK, I need private support.\n\n${supportBody}\n\nI may also send a voice note.`);
+    showSuccess('WhatsApp Ready', 'WhatsApp is opening now. You can type or send a voice note to private support.', 'ok', 'contact');
+    return;
+  }
+
+  const mailto = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Private Support: ${subject}`)}&body=${encodeURIComponent(supportBody)}`;
+  window.location.href = mailto;
+  showSuccess('Email Draft Ready', `Your email app is opening with a private support message to ${SUPPORT_EMAIL}.`, 'ok', 'contact');
 }
 
 function subscribeNewsletter(e) {
@@ -4218,16 +4310,22 @@ function showToast(msg, isError = false) {
   setTimeout(() => toast.classList.remove('show'), 3000);
 }
 
-function showSuccess(title, msg, icon = 'ok') {
+function showSuccess(title, msg, icon = 'ok', nextPage = 'home') {
   document.getElementById('successIcon').innerHTML = '<i class="fas fa-circle-check" style="color:#4CAF50;font-size:48px;"></i>';
   document.getElementById('successTitle').textContent = title;
   document.getElementById('successMsg').textContent = msg;
+  document.getElementById('successOverlay').dataset.nextPage = nextPage;
   document.getElementById('successOverlay').classList.add('show');
 }
 
 function closeSuccess() {
-  document.getElementById('successOverlay').classList.remove('show');
-  showPage('home');
+  const overlay = document.getElementById('successOverlay');
+  const nextPage = overlay.dataset.nextPage || 'home';
+  overlay.classList.remove('show');
+  showPage(nextPage);
+  if (nextPage === 'booking') {
+    setTimeout(() => document.getElementById('calendlyPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+  }
 }
 
 document.getElementById('successOverlay').addEventListener('click', function(e) {
@@ -4245,11 +4343,19 @@ async function handlePaymentReturn() {
     if (!response.ok) throw new Error(payment.message || 'Unable to verify payment.');
 
     if (payment.paid) {
-      cart = [];
-      updateCartBadge();
-      renderCart();
-      localStorage.removeItem('shkPendingCart');
-      showSuccess('Payment Confirmed!', `Your payment was received successfully. A discreet order confirmation will be sent to ${payment.customerEmail || 'your email'}.`);
+      const paymentKind = payment.metadata && payment.metadata.kind;
+      if (paymentKind === 'consultation_booking') {
+        requestedConsultProduct = null;
+        restorePendingConsultation();
+        localStorage.removeItem('shkPendingConsultation');
+        showSuccess('Consultation Confirmed!', `Your KES 799 consultation payment was received successfully. A receipt will be sent to ${payment.customerEmail || 'your email'}, and you can now finish your slot in Calendly.`, 'ok', 'booking');
+      } else {
+        cart = [];
+        updateCartBadge();
+        renderCart();
+        localStorage.removeItem('shkPendingCart');
+        showSuccess('Payment Confirmed!', `Your payment was received successfully. A discreet receipt and order confirmation will be sent to ${payment.customerEmail || 'your email'}. Reference: ${payment.reference}.`);
+      }
     } else {
       showToast('Payment was not completed yet.', true);
     }
@@ -4468,7 +4574,7 @@ function liveSearch(q) {
 function renderEmergencyGrid() {
   const grid = document.getElementById('emergencyProductsGrid');
   if (!grid) return;
-  const emergencyProds = healthProducts.filter(p => p.requiresConsult || p.cat === 'Emergency' || p.cat === 'HIV Prevention' || p.cat === 'STI Testing');
+  const emergencyProds = healthProducts.filter(p => p.cat === 'Emergency');
   grid.innerHTML = emergencyProds.map(p => renderProductCard(p)).join('');
 }
 
@@ -4746,6 +4852,7 @@ document.addEventListener('DOMContentLoaded', () => {
   calDate = new Date();
   renderCalendar();
   initCalendlyBooking();
+  restorePendingConsultation();
   handlePaymentReturn();
 
   // Start flash sale timer

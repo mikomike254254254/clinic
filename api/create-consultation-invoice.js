@@ -2,6 +2,7 @@ const {
   amountToSubunit,
   cleanText,
   currency,
+  getOrigin,
   isEmail,
   json,
   methodNotAllowed,
@@ -9,27 +10,6 @@ const {
   publicError,
   readJson
 } = require('./_lib');
-
-async function getOrCreateCustomer({ email, name, phone }) {
-  try {
-    const existing = await paystack(`/customer/${encodeURIComponent(email)}`);
-    if (existing.data && existing.data.customer_code) return existing.data;
-  } catch {
-    // Paystack returns an error for unknown customers, then we create one below.
-  }
-
-  const [firstName, ...rest] = name.split(' ');
-  const created = await paystack('/customer', {
-    method: 'POST',
-    body: {
-      email,
-      first_name: firstName || 'Client',
-      last_name: rest.join(' ') || 'Consultation',
-      phone
-    }
-  });
-  return created.data;
-}
 
 module.exports = async function createConsultationInvoice(req, res) {
   if (req.method !== 'POST') return methodNotAllowed(res);
@@ -51,29 +31,21 @@ module.exports = async function createConsultationInvoice(req, res) {
 
     const fee = Number(process.env.CONSULTATION_FEE_KES || 799);
     const amount = amountToSubunit(fee);
-    const customer = await getOrCreateCustomer({ email, name, phone });
-    const dueDate = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    const reference = `SHK-CONSULT-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+    const origin = getOrigin(req);
 
-    const invoice = await paystack('/paymentrequest', {
+    const checkout = await paystack('/transaction/initialize', {
       method: 'POST',
       body: {
-        customer: customer.customer_code,
+        email,
         amount,
         currency: currency(),
-        due_date: dueDate,
-        description: 'Private sexual health consultation fee',
-        line_items: [
-          {
-            name: 'Private sexual health consultation',
-            amount,
-            quantity: 1
-          }
-        ],
-        send_notification: true,
-        has_invoice: true,
-        draft: false,
+        reference,
+        callback_url: `${origin}/?payment=consultation&reference=${encodeURIComponent(reference)}`,
         metadata: {
-          kind: 'consultation_invoice',
+          kind: 'consultation_booking',
+          customer_name: name,
+          customer_phone: phone,
           support_email: process.env.SUPPORT_EMAIL || 'sexualhealthkenya@proton.me',
           preferred_date: preferredDate,
           preferred_time: preferredTime,
@@ -85,9 +57,9 @@ module.exports = async function createConsultationInvoice(req, res) {
     });
 
     return json(res, 200, {
-      invoiceSent: true,
-      requestCode: invoice.data && invoice.data.request_code,
-      status: invoice.data && invoice.data.status,
+      authorizationUrl: checkout.data && checkout.data.authorization_url,
+      accessCode: checkout.data && checkout.data.access_code,
+      reference,
       amount: fee,
       currency: currency()
     });
