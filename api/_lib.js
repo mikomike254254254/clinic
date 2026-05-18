@@ -116,7 +116,7 @@ function normalizeCart(cart) {
   });
 
   const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
-  const delivery = subtotal >= 2000 ? 0 : 200;
+  const delivery = 0;
   const total = subtotal + delivery;
 
   return { items, subtotal, delivery, total };

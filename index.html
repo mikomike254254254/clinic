@@ -52,16 +52,16 @@
 ========================================== */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 :root{
-  --blue:#114C9E;
-  --blue-bright:#1A66CC;
+  --blue:#0A3E82;
+  --blue-bright:#1258BA;
   --blue-light:#58B5FF;
   --blue-pale:#E3F2FD;
   --blue-ultra:#F0F7FF;
-  --blue-dark:#082F67;
+  --blue-dark:#041F47;
   --hero-ink:#061730;
-  --hero-mid:#0A2F63;
-  --hero-deep:#0D468F;
-  --hero-electric:#1E7BE6;
+  --hero-mid:#072149;
+  --hero-deep:#09366F;
+  --hero-electric:#145FC0;
   --hero-cyan:#1FD0E6;
   --hero-glow:#76C6FF;
   --pink:#E91E63;
@@ -804,9 +804,26 @@ footer{background:#0A1628;color:rgba(255,255,255,.7);padding:60px 0 0;}
 .pm-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border:none;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow-sm);font-size:16px;}
 .pm-qty{display:flex;align-items:center;gap:14px;}
 @media(max-width:600px){.product-modal{grid-template-columns:1fr;}.pm-img{border-radius:var(--radius-xl) var(--radius-xl) 0 0;}.pm-img img{min-height:200px;max-height:220px;}}
+.direct-checkout-shell{display:grid;grid-template-columns:320px 1fr;max-width:860px;width:100%;background:#fff;border-radius:var(--radius-xl);overflow:hidden;position:relative;animation:fade-in .28s ease;}
+.direct-checkout-media{background:linear-gradient(180deg,#071A37,#0B3E81 58%,#186FD7);padding:28px 24px;color:#fff;display:flex;flex-direction:column;gap:18px;}
+.direct-checkout-media img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:24px;box-shadow:0 18px 34px rgba(0,0,0,.22);background:rgba(255,255,255,.08);}
+.direct-checkout-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);padding:8px 12px;border-radius:999px;width:max-content;}
+.direct-checkout-media h3{font-family:'Outfit',sans-serif;font-size:26px;line-height:1.15;}
+.direct-checkout-media p{font-size:14px;line-height:1.65;color:rgba(255,255,255,.82);}
+.direct-checkout-body{padding:30px 28px;display:flex;flex-direction:column;gap:16px;}
+.direct-checkout-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.direct-checkout-title{font-family:'Outfit',sans-serif;font-size:28px;font-weight:900;color:var(--text);line-height:1.1;}
+.direct-checkout-price{font-family:'Outfit',sans-serif;font-size:30px;font-weight:900;color:var(--blue-dark);}
+.free-delivery-pill{display:inline-flex;align-items:center;gap:8px;background:#E8F5E9;color:#17653A;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;width:max-content;}
+.direct-checkout-points{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.direct-checkout-point{background:var(--blue-ultra);border:1px solid var(--border);border-radius:16px;padding:12px 13px;font-size:12.5px;font-weight:700;color:var(--text2);line-height:1.45;}
+.direct-checkout-form{display:flex;flex-direction:column;gap:14px;margin-top:2px;}
+.direct-checkout-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:12px;font-size:14px;font-weight:700;color:var(--text);}
+.direct-checkout-total strong{font-family:'Outfit',sans-serif;font-size:24px;color:var(--blue-dark);}
+.direct-checkout-note{font-size:12px;color:var(--muted);line-height:1.6;}
 
 /* Pregnancy care banner */
-.adoption-banner{background:linear-gradient(135deg,#061B39,#0B2E5F,#0D4A93);border-radius:var(--radius-xl);padding:40px;margin:60px 0;display:flex;align-items:center;gap:30px;flex-wrap:wrap;box-shadow:var(--shadow-md);}
+.adoption-banner{background:linear-gradient(135deg,#04142D,#082855,#0B3E81);border-radius:var(--radius-xl);padding:40px;margin:60px 0;display:flex;align-items:center;gap:30px;flex-wrap:wrap;box-shadow:var(--shadow-md);}
 .adoption-banner-icon{font-size:56px;flex-shrink:0;}
 .adoption-banner-text h3{font-family:'Outfit',sans-serif;font-size:26px;color:#fff;margin-bottom:8px;}
 .adoption-banner-text p{font-size:15px;color:rgba(255,255,255,.85);line-height:1.65;max-width:500px;}
@@ -1062,6 +1079,11 @@ footer{background:#0A1628;color:rgba(255,255,255,.7);padding:60px 0 0;}
   0%{transform:translateX(0);}
   100%{transform:translateX(-33%);}
 }
+@keyframes pleasure-glare{
+  0%{transform:translateX(-140%) skewX(-18deg);}
+  45%{transform:translateX(120%) skewX(-18deg);}
+  100%{transform:translateX(120%) skewX(-18deg);}
+}
 
 /* ==========================================
    PREGNANCY CARE / EMERGENCY PRIORITY BANNER
@@ -1158,6 +1180,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
   transition:transform .22s ease,background .22s ease,color .22s ease,box-shadow .22s ease;
   position:relative;
   background:rgba(255,255,255,.08);
+  overflow:hidden;
 }
 .mbn-item.active .mbn-icon{
   background:#fff;
@@ -1167,19 +1190,36 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
 }
 .mbn-label{font-size:10px;font-weight:700;color:rgba(255,255,255,.62);transition:color .2s;}
 #mbn-toys .mbn-icon{
-  background:linear-gradient(180deg,rgba(190,24,93,.22),rgba(127,29,29,.18));
-  color:#FFD7E7;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  background:linear-gradient(180deg,rgba(255,38,88,.46),rgba(174,10,56,.72) 58%,rgba(102,5,30,.88));
+  color:#FFF1F6;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 28px rgba(184,12,60,.28);
 }
-#mbn-toys .mbn-label{color:rgba(255,182,206,.76);}
+#mbn-toys .mbn-label{color:rgba(255,146,176,.95);}
+#mbn-toys .mbn-icon::before{
+  content:"";
+  position:absolute;
+  inset:-18% -65%;
+  background:linear-gradient(105deg,transparent 18%,rgba(255,255,255,.12) 34%,rgba(255,255,255,.88) 48%,rgba(255,255,255,.2) 56%,transparent 72%);
+  transform:translateX(-140%) skewX(-18deg);
+  animation:pleasure-glare 3.1s linear infinite;
+}
+#mbn-toys .mbn-icon::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 30% 20%,rgba(255,255,255,.34),transparent 38%),
+    linear-gradient(180deg,rgba(255,255,255,.12),transparent 42%);
+  pointer-events:none;
+}
 #mbn-toys.active .mbn-icon{
-  background:linear-gradient(135deg,#FDE7EF,#FFFFFF 48%,#FFD3E3);
-  color:#8E143F;
-  box-shadow:0 12px 24px rgba(233,30,99,.28);
+  background:linear-gradient(135deg,#FFE1EA,#FFF8FB 38%,#FF467B 100%);
+  color:#991039;
+  box-shadow:0 16px 32px rgba(233,30,99,.42);
 }
 #mbn-toys.active .mbn-label{
-  color:#FFB6D0;
-  text-shadow:0 0 14px rgba(255,122,171,.28);
+  color:#FFB1CB;
+  text-shadow:0 0 22px rgba(255,86,136,.5);
 }
 .mbn-cart-badge{
   position:absolute;top:-4px;right:-4px;
@@ -1315,6 +1355,15 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
   .pm-img{border-radius:24px 24px 0 0;}
   .pm-img img{min-height:220px;max-height:260px;}
   .pm-body{padding:24px 20px;}
+  .direct-checkout-shell{
+    grid-template-columns:1fr;
+    max-height:92vh;
+    overflow-y:auto;
+    border-radius:24px 24px 0 0;
+  }
+  .direct-checkout-media{padding:24px 20px;}
+  .direct-checkout-body{padding:24px 20px;}
+  .direct-checkout-points{grid-template-columns:1fr;}
 
   /* Adoption banner */
   .adoption-banner{
@@ -1402,6 +1451,8 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
   .hero-stats{gap:12px;}
   .hero-stat-num{font-size:20px;}
   .mbn-label{font-size:9px;}
+  .direct-checkout-title{font-size:24px;}
+  .direct-checkout-price{font-size:26px;}
 }
 
 /* Chips */
@@ -1474,7 +1525,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
 .guide-note{font-size:13px;color:var(--muted);margin-top:10px;}
 
 /* Page header (for inner pages) */
-.page-hero{background:linear-gradient(135deg,#061B39,#0B2E5F,#0D4A93,#0A3471);background-size:300% 300%;animation:grad-shift 8s ease infinite;padding:clamp(40px,8vw,70px) 0;margin-bottom:0;}
+.page-hero{background:linear-gradient(135deg,#04142D,#082855,#0B3E81,#072E62);background-size:300% 300%;animation:grad-shift 8s ease infinite;padding:clamp(40px,8vw,70px) 0;margin-bottom:0;}
 .page-hero h1{font-family:'Outfit',sans-serif;font-size:clamp(26px,5vw,44px);color:#fff;margin-bottom:10px;font-weight:900;letter-spacing:-0.5px;}
 .page-hero p{font-size:16px;color:rgba(255,255,255,.8);max-width:540px;}
 .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.6);margin-bottom:16px;}
@@ -1987,7 +2038,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
         <div class="priority-emergency-icon"><i class="fas fa-user-doctor" style="color:#fff;"></i></div>
         <div class="priority-emergency-text">
           <h4>Discreet Pregnancy-Care Orders</h4>
-          <p>Misoprostol, mifepristone and emergency-contraception items now sit in the normal shop flow, so buyers can add them to cart directly and still reach WhatsApp support if they need help.</p>
+          <p>Misoprostol, mifepristone and emergency-contraception items now open a direct Paystack purchase flow with free delivery, while private WhatsApp support stays available when a buyer wants product clarification.</p>
         </div>
         <div class="priority-emergency-actions">
           <button class="priority-btn-white" onclick="filterAndGoShop('Emergency')"><i class="fas fa-cart-shopping"></i> Shop now</button>
@@ -3253,6 +3304,11 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
   <div class="product-modal" style="position:relative;" id="productModalInner"></div>
 </div>
 
+<!-- DIRECT CHECKOUT MODAL -->
+<div class="product-modal-overlay" id="directCheckoutModal" onclick="closeDirectCheckout(event)">
+  <div class="direct-checkout-shell" id="directCheckoutInner"></div>
+</div>
+
 <script>
 /* ==========================================
    ALL PRODUCTS LOOKUP (for safe addToCart by ID)
@@ -3423,8 +3479,8 @@ const healthProducts = [
   { id: 2, name: 'Misoprostol Generic', cat: 'Emergency', price: 1699, oldPrice: null, rating: 4.6, reviews: 94, badge: 'Generic', img: '/assets/products/miso-generic.png', gallery: ['/assets/products/miso-generic.png','/assets/products/miso2.png','/assets/products/miso.png'], requiresConsult: false, sourceName: 'SHK Direct', sourceUrl: '#', medicalNotice: 'Medication abortion is not emergency contraception. Read the included product information carefully before use.', desc: 'Generic misoprostol option for buyers who want a lower-price direct checkout choice with discreet packaging.' },
   { id: 3, name: 'Mifepristone Original', cat: 'Emergency', price: 2500, oldPrice: null, rating: 4.7, reviews: 88, badge: 'Direct', img: '/assets/products/msso.jpeg', gallery: ['/assets/products/msso.jpeg','/assets/products/mesoo.jpeg','/assets/products/mesoo-generic.jpeg'], requiresConsult: false, sourceName: 'SHK Direct', sourceUrl: '#', medicalNotice: 'Mifepristone is not the same as Plan B or other morning-after pills. Read the included product information carefully before use.', desc: 'Original mifepristone listing available inside the standard health-shop checkout flow with discreet delivery.' },
   { id: 4, name: 'Mifepristone Generic', cat: 'Emergency', price: 1700, oldPrice: null, rating: 4.5, reviews: 71, badge: 'Generic', img: '/assets/products/mesoo-generic.jpeg', gallery: ['/assets/products/mesoo-generic.jpeg','/assets/products/mesoo.jpeg','/assets/products/msso.jpeg'], requiresConsult: false, sourceName: 'SHK Direct', sourceUrl: '#', medicalNotice: 'Mifepristone is not the same as Plan B or other morning-after pills. Read the included product information carefully before use.', desc: 'Generic mifepristone option with direct checkout, plain-packaging delivery and optional private support over WhatsApp.' },
-  { id: 25, name: 'Postinor-2 Emergency Contraception', cat: 'Emergency', price: 950, oldPrice: null, rating: 4.8, reviews: 214, badge: 'Direct', img: placeholderImageFor({ label: 'Postinor-2 Emergency Contraception', category: 'Emergency' }), gallery: [placeholderImageFor({ label: 'Postinor-2 Front', category: 'Emergency' }), placeholderImageFor({ label: 'Morning After Support', category: 'Emergency' })], requiresConsult: false, buyLabel: 'Buy Direct', sourceName: 'SHK Direct', sourceUrl: '#', medicalNotice: 'Emergency contraception works best as soon as possible after unprotected sex and is different from medication abortion products.', desc: 'Morning-after pill listing for direct discreet checkout with plain packaging and optional WhatsApp support if you need help placing your order.' },
-  { id: 26, name: 'Levonorgestrel Morning-After Pill', cat: 'Emergency', price: 899, oldPrice: null, rating: 4.7, reviews: 173, badge: 'Direct', img: placeholderImageFor({ label: 'Levonorgestrel Morning-After Pill', category: 'Emergency' }), gallery: [placeholderImageFor({ label: 'Levonorgestrel Direct Order', category: 'Emergency' }), placeholderImageFor({ label: 'Emergency Contraception Pack', category: 'Emergency' })], requiresConsult: false, buyLabel: 'Buy Direct', sourceName: 'SHK Direct', sourceUrl: '#', medicalNotice: 'This listing is for emergency contraception, not abortion pills. Use as directed on the pack and seek support if you are unsure which product you need.', desc: 'Lower-cost levonorgestrel emergency contraception option for buyers who want direct Paystack checkout and discreet nationwide delivery.' },
+  { id: 25, name: 'Postinor-2 Emergency Contraception', cat: 'Emergency', price: 950, oldPrice: null, rating: 4.8, reviews: 214, badge: 'Direct', img: '/assets/products/postinor.webp', gallery: ['/assets/products/postinor.webp','/assets/products/planb-onestep.jpeg','/assets/products/levonorgestrel-rugby.jpeg'], requiresConsult: false, buyLabel: 'Buy Direct', sourceName: 'Dr. Max', sourceUrl: 'https://www.drmax.cz/postinor-2', medicalNotice: 'Emergency contraception works best as soon as possible after unprotected sex and is different from medication abortion products.', desc: 'Morning-after pill listing for direct discreet checkout with plain packaging, free delivery, and a fast Paystack purchase flow.' },
+  { id: 26, name: 'Levonorgestrel Morning-After Pill', cat: 'Emergency', price: 899, oldPrice: null, rating: 4.7, reviews: 173, badge: 'Direct', img: '/assets/products/levonorgestrel-rugby.jpeg', gallery: ['/assets/products/levonorgestrel-rugby.jpeg','/assets/products/planb-onestep.jpeg','/assets/products/postinor.webp'], requiresConsult: false, buyLabel: 'Buy Direct', sourceName: 'Walmart', sourceUrl: 'https://www.walmart.com/ip/Rugby-Levonorgestrel-1-5mg-One-Tablet-Pregnancy-Contraceptive-Tablets/3659397108', medicalNotice: 'This listing is for emergency contraception, not abortion pills. Use as directed on the pack and seek support if you are unsure which product you need.', desc: 'Lower-cost levonorgestrel emergency contraception option for buyers who want direct Paystack checkout, plain-packaging delivery, and zero basket friction.' },
 
   // ===== pH BALANCING & ODOR CONTROL =====
   { id: 5, name: 'Vagisil PH Balance Intimate Wash 250ml', cat: 'pH & Odor Control', price: 1450, oldPrice: null, rating: 4.6, reviews: 238, badge: 'Jumia Ref', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/08/7476723/1.jpg?3926', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/catalog/?q=Vagisil%20PH%20Balance%20Intimate%20Wash%20250ml', desc: 'pH-focused intimate wash for daily external cleansing and freshness. Gentle store copy based on Jumia-referenced feminine wash listings.' },
@@ -3559,6 +3615,7 @@ const faqs = [
 let cart = [];
 let wishlist = [];
 let requestedConsultProduct = null;
+let directCheckoutProduct = null;
 
 /* ==========================================
    CALENDAR STATE
@@ -3600,8 +3657,26 @@ function openSupportWhatsApp(message = '') {
 
 function currentCartTotals() {
   const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-  const delivery = subtotal >= 2000 ? 0 : 200;
+  const delivery = 0;
   return { subtotal, delivery, total: subtotal + delivery };
+}
+
+function normalizeCheckoutItems(items) {
+  return items.map(item => ({
+    ...item,
+    qty: Math.max(1, Number(item.qty) || 1)
+  }));
+}
+
+async function openPaystackCheckout({ items, email, address, button, contextLabel = 'order' }) {
+  const payloadItems = normalizeCheckoutItems(items);
+  const checkout = await postJson('/api/create-checkout', {
+    customer: { email },
+    deliveryAddress: address,
+    cart: payloadItems
+  });
+  localStorage.setItem('shkPendingCart', JSON.stringify({ cart: payloadItems, email, total: checkout.amount, contextLabel }));
+  window.location.href = checkout.authorizationUrl;
 }
 
 function loadPaystackScript() {
@@ -3658,6 +3733,7 @@ function showPage(pageId) {
   // Close any open overlays
   document.getElementById('searchModal').classList.remove('show');
   document.getElementById('productModal').classList.remove('show');
+  document.getElementById('directCheckoutModal').classList.remove('show');
 }
 
 function openGuidePage(pageId, anchorId) {
@@ -3697,9 +3773,14 @@ function renderProductCard(p) {
   const safeName = (p.name||'').replace(/"/g, '&quot;');
   const consultNote = p.requiresConsult ? `<div class="consult-gated-note"><i class="fas fa-user-doctor"></i><span>Provider review required before payment or delivery.</span></div>` : '';
   const buyLabel = p.buyLabel || (p.cat === 'Emergency' ? 'Buy Direct' : 'Buy Now');
+  const directPayOnly = !p.requiresConsult && p.cat === 'Emergency';
   const actionsHtml = p.requiresConsult ? `
           <button class="buy-now-btn" style="grid-column:1/-1;" onclick="event.stopPropagation();requestPrivateConsult(${p.id})">
             <i class="fas fa-user-doctor"></i> ${p.ctaLabel || 'Request private consult'}
+          </button>
+        ` : directPayOnly ? `
+          <button class="buy-now-btn" style="grid-column:1/-1;" onclick="event.stopPropagation();startDirectBuy(${p.id})">
+            <i class="fas fa-bolt"></i> ${buyLabel}
           </button>
         ` : `
           <button class="buy-now-btn" onclick="event.stopPropagation();addToCart(${p.id});showPage('cart')">
@@ -3882,6 +3963,10 @@ function addToCart(idOrObj) {
     requestPrivateConsult(p.id);
     return;
   }
+  if (p.cat === 'Emergency') {
+    startDirectBuy(p.id);
+    return;
+  }
   const exists = cart.find(i => i.id === p.id);
   if (exists) exists.qty++;
   else cart.push({ ...p, qty: 1 });
@@ -3928,6 +4013,73 @@ function updateCartBadge() {
   }
 }
 
+function renderDirectCheckoutModal() {
+  const mount = document.getElementById('directCheckoutInner');
+  if (!mount || !directCheckoutProduct) return;
+  const product = directCheckoutProduct;
+  mount.innerHTML = `
+    <button class="pm-close" onclick="closeDirectCheckout()" style="top:18px;right:18px;"><i class="fas fa-times"></i></button>
+    <div class="direct-checkout-media">
+      <div class="direct-checkout-kicker"><i class="fas fa-bolt"></i> Live direct checkout</div>
+      <img src="${product.img}" alt="${(product.name || '').replace(/"/g, '&quot;')}" loading="lazy" referrerpolicy="no-referrer" data-category="${(product.cat || '').replace(/"/g, '&quot;')}" data-label="${(product.name || '').replace(/"/g, '&quot;')}" onerror="imgFallback(this)">
+      <div>
+        <h3>${product.name}</h3>
+        <p>Secure Paystack payment, discreet packaging, and free delivery anywhere in Kenya.</p>
+      </div>
+    </div>
+    <div class="direct-checkout-body">
+      <div class="direct-checkout-head">
+        <div>
+          <div class="direct-checkout-title">Pay directly now</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:6px;">No basket detour for Emergency & Pregnancy Care.</div>
+        </div>
+        <div class="direct-checkout-price">KES ${product.price.toLocaleString()}</div>
+      </div>
+      <div class="free-delivery-pill"><i class="fas fa-truck-fast"></i> Free delivery included</div>
+      <div class="direct-checkout-points">
+        <div class="direct-checkout-point"><i class="fas fa-lock" style="color:var(--blue);margin-right:8px;"></i>Plain packaging and private confirmation email.</div>
+        <div class="direct-checkout-point"><i class="fas fa-credit-card" style="color:var(--blue);margin-right:8px;"></i>Pay with M-Pesa, card, or bank options in Paystack.</div>
+      </div>
+      <div class="direct-checkout-form">
+        <div class="form-group">
+          <label class="form-label">Email Address *</label>
+          <input class="form-input" type="email" id="directCheckoutEmail" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Delivery Address *</label>
+          <input class="form-input" type="text" id="directCheckoutAddress" placeholder="Street, Estate, City">
+        </div>
+        <label class="privacy-check">
+          <input type="checkbox" id="directCheckoutPrivacy"> I confirm I am 18+ and want discreet delivery for this order
+        </label>
+        <div class="direct-checkout-total">
+          <span>Total due today</span>
+          <strong>KES ${product.price.toLocaleString()}</strong>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;font-size:15px;padding:15px;" onclick="submitDirectCheckout(event)">
+          <i class="fas fa-lock"></i> Buy now with Paystack
+        </button>
+        <div class="direct-checkout-note">Your payment page opens in Paystack and returns here with a success confirmation after payment.</div>
+      </div>
+    </div>
+  `;
+}
+
+function startDirectBuy(id) {
+  const product = ALL_PRODUCTS[id];
+  if (!product) return;
+  directCheckoutProduct = { ...product, qty: 1 };
+  renderDirectCheckoutModal();
+  document.getElementById('productModal').classList.remove('show');
+  document.getElementById('directCheckoutModal').classList.add('show');
+}
+
+function closeDirectCheckout(e) {
+  if (e && e.target !== document.getElementById('directCheckoutModal')) return;
+  directCheckoutProduct = null;
+  document.getElementById('directCheckoutModal').classList.remove('show');
+}
+
 function removeFromCart(id) {
   cart = cart.filter(i => i.id !== id);
   updateCartBadge();
@@ -3960,7 +4112,7 @@ function renderCart() {
     return;
   }
   const subtotal = cart.reduce((a, c) => a + c.price * c.qty, 0);
-  const delivery = subtotal >= 2000 ? 0 : 200;
+  const delivery = 0;
   const total = subtotal + delivery;
   wrap.innerHTML = `
     <div class="cart-layout">
@@ -3994,8 +4146,7 @@ function renderCart() {
         <div class="cart-summary">
           <h3 style="font-size:18px;font-weight:700;margin-bottom:4px;">Order Summary</h3>
           <div class="summary-row"><span>Subtotal</span><span>KES ${subtotal.toLocaleString()}</span></div>
-          <div class="summary-row"><span>Delivery</span><span style="color:${delivery===0?'#2E7D32':'inherit'}">${delivery===0?'FREE':'KES '+delivery}</span></div>
-          ${delivery>0?`<div style="font-size:12px;color:var(--muted);margin-top:4px;">Add KES ${(2000-subtotal).toLocaleString()} for free delivery</div>`:''}
+          <div class="summary-row"><span>Delivery</span><span style="color:#2E7D32">FREE</span></div>
           <div class="summary-row total"><span>Total</span><span style="color:var(--blue-dark);">KES ${total.toLocaleString()}</span></div>
 
           <!-- PAYSTACK CHECKOUT -->
@@ -4214,12 +4365,7 @@ async function submitBooking(e) {
     window.location.href = checkout.authorizationUrl;
   } catch (error) {
     const message = error.message || 'Unable to open consultation payment right now';
-    if (/Paystack is not configured/i.test(message)) {
-      showToast('Consultation payment is still being finalized. Opening WhatsApp support now.', true);
-      openSupportWhatsApp(`Hi SHK, I want to book a consultation.\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nPreferred date: ${dateStr}\nPreferred time: ${preferredTimeLabel}\nTopic: ${topic || consultationType || 'Private consultation'}\nNotes: ${bookingMessage || 'Please help me complete the booking.'}`);
-    } else {
-      showToast(message, true);
-    }
+    showToast(message, true);
   } finally {
     setButtonBusy(button, false);
   }
@@ -4237,22 +4383,43 @@ async function submitCheckout(e) {
   const button = e?.currentTarget;
   setButtonBusy(button, true, 'Opening Paystack...');
   try {
-    const checkout = await postJson('/api/create-checkout', {
-      customer: { email },
-      deliveryAddress: address,
-      cart
+    await openPaystackCheckout({
+      items: cart,
+      email,
+      address,
+      button,
+      contextLabel: 'cart'
     });
-    localStorage.setItem('shkPendingCart', JSON.stringify({ cart, email, total: checkout.amount }));
-    window.location.href = checkout.authorizationUrl;
   } catch (error) {
     const message = error.message || 'Unable to start Paystack checkout';
-    if (/Paystack is not configured/i.test(message)) {
-      const cartSummary = cart.slice(0, 4).map(item => `${item.name} x${item.qty}`).join(', ');
-      showToast('Secure checkout is still being finalized. Opening WhatsApp support now.', true);
-      openSupportWhatsApp(`Hi SHK, I want to complete my order but Paystack checkout is not configured yet.\n\nEmail: ${email}\nDelivery address: ${address}\nCart: ${cartSummary || 'Not captured'}`);
-    } else {
-      showToast(message, true);
-    }
+    showToast(message, true);
+    setButtonBusy(button, false);
+  }
+}
+
+async function submitDirectCheckout(e) {
+  const email = document.getElementById('directCheckoutEmail')?.value.trim();
+  const address = document.getElementById('directCheckoutAddress')?.value.trim();
+  const privacy = document.getElementById('directCheckoutPrivacy')?.checked;
+
+  if (!directCheckoutProduct) { showToast('Choose a product first', true); return; }
+  if (!email || !email.includes('@')) { showToast('Please enter a valid email address', true); return; }
+  if (!address) { showToast('Please enter your delivery address', true); return; }
+  if (!privacy) { showToast('Please confirm the direct order terms', true); return; }
+
+  const button = e?.currentTarget;
+  setButtonBusy(button, true, 'Opening Paystack...');
+  try {
+    await openPaystackCheckout({
+      items: [directCheckoutProduct],
+      email,
+      address,
+      button,
+      contextLabel: 'direct_buy'
+    });
+  } catch (error) {
+    const message = error.message || 'Unable to start Paystack checkout';
+    showToast(message, true);
     setButtonBusy(button, false);
   }
 }
@@ -4322,6 +4489,7 @@ function closeSuccess() {
   const overlay = document.getElementById('successOverlay');
   const nextPage = overlay.dataset.nextPage || 'home';
   overlay.classList.remove('show');
+  document.getElementById('directCheckoutModal').classList.remove('show');
   showPage(nextPage);
   if (nextPage === 'booking') {
     setTimeout(() => document.getElementById('calendlyPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
@@ -4350,11 +4518,13 @@ async function handlePaymentReturn() {
         localStorage.removeItem('shkPendingConsultation');
         showSuccess('Consultation Confirmed!', `Your KES 799 consultation payment was received successfully. A receipt will be sent to ${payment.customerEmail || 'your email'}, and you can now finish your slot in Calendly.`, 'ok', 'booking');
       } else {
+        directCheckoutProduct = null;
+        document.getElementById('directCheckoutModal').classList.remove('show');
         cart = [];
         updateCartBadge();
         renderCart();
         localStorage.removeItem('shkPendingCart');
-        showSuccess('Payment Confirmed!', `Your payment was received successfully. A discreet receipt and order confirmation will be sent to ${payment.customerEmail || 'your email'}. Reference: ${payment.reference}.`);
+        showSuccess('Payment Confirmed!', `Your payment was received successfully. A discreet receipt and order confirmation will be sent to ${payment.customerEmail || 'your email'}. Free delivery is already included. Reference: ${payment.reference}.`);
       }
     } else {
       showToast('Payment was not completed yet.', true);
@@ -4460,10 +4630,16 @@ function openProductModal(id) {
     : '';
   const fulfillmentText = p.requiresConsult
     ? 'Private provider review required before payment or delivery'
-    : 'Same-day Nairobi &middot; 48hr Kenya-wide &middot; Plain packaging';
+    : p.cat === 'Emergency'
+      ? 'Free Kenya-wide delivery &middot; Paystack direct buy &middot; Plain packaging'
+      : 'Same-day Nairobi &middot; Free Kenya delivery &middot; Plain packaging';
   const modalActions = p.requiresConsult ? `
       <button class="btn-primary" style="width:100%;justify-content:center;margin-top:18px;" onclick="requestPrivateConsult(${p.id})">
         <i class="fas fa-user-doctor"></i> ${p.ctaLabel || 'Request private consult'}
+      </button>
+    ` : p.cat === 'Emergency' ? `
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:18px;" onclick="startDirectBuy(${p.id})">
+        <i class="fas fa-bolt"></i> Pay Direct with Paystack
       </button>
     ` : `
       <div class="pm-qty">
@@ -4521,6 +4697,11 @@ function addModalProductToCart(id) {
   if (p.requiresConsult) {
     modalQty = 1;
     requestPrivateConsult(id);
+    return;
+  }
+  if (p.cat === 'Emergency') {
+    modalQty = 1;
+    startDirectBuy(id);
     return;
   }
   for (let i = 0; i < modalQty; i++) addToCart(id);
@@ -4866,6 +5047,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') {
       document.getElementById('searchModal').classList.remove('show');
       document.getElementById('productModal').classList.remove('show');
+      document.getElementById('directCheckoutModal').classList.remove('show');
       document.getElementById('successOverlay').classList.remove('show');
       document.getElementById('wishDrawer').classList.remove('open');
     }
