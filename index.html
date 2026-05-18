@@ -350,6 +350,12 @@ input,select,textarea{font-family:'Nunito',sans-serif;}
 .hero-img-side{position:relative;display:flex;justify-content:center;}
 .hero-img-main{width:100%;max-width:420px;border-radius:var(--radius-xl);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);}
 .hero-img-main img{width:100%;height:440px;object-fit:cover;}
+.hero-mobile-visual{display:none;margin:10px 0 26px;position:relative;}
+.hero-mobile-visual img{width:100%;height:260px;object-fit:cover;border-radius:28px;box-shadow:0 26px 64px rgba(0,0,0,.3);display:block;}
+.hero-mobile-badge{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:22px;background:rgba(4,17,40,.72);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);}
+.hero-mobile-badge strong{display:block;font-size:14px;color:#fff;}
+.hero-mobile-badge span{display:block;font-size:12px;color:rgba(255,255,255,.72);margin-top:2px;}
+.hero-mobile-badge i{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--blue-dark);flex-shrink:0;}
 .hero-float-card{position:absolute;background:white;border-radius:var(--radius-md);padding:14px 18px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:12px;}
 .hero-float-card.card1{bottom:30px;left:-20px;}
 .hero-float-card.card2{top:30px;right:-10px;}
@@ -483,7 +489,9 @@ input,select,textarea{font-family:'Nunito',sans-serif;}
 .calendly-status{font-size:12px;font-weight:700;color:var(--blue);background:#fff;border:1px solid var(--border);border-radius:var(--radius-full);padding:5px 10px;white-space:nowrap;}
 .calendly-embed{min-height:0;overflow:hidden;border-radius:var(--radius-sm);background:#fff;}
 .calendly-embed.loaded{min-height:640px;border:1px solid var(--border);}
-.calendly-empty{font-size:13px;color:var(--muted);line-height:1.6;padding:14px;background:#fff;border:1px dashed var(--border2);border-radius:var(--radius-sm);}
+.calendly-empty{font-size:13px;color:var(--muted);line-height:1.7;padding:18px;background:#fff;border:1px dashed var(--border2);border-radius:var(--radius-sm);}
+.calendly-empty strong{display:block;font-size:15px;color:var(--text);margin-bottom:6px;}
+.calendly-fallback-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
 .booking-steps{display:flex;gap:0;margin-bottom:28px;border-radius:var(--radius-full);background:var(--bg);padding:4px;}
 .booking-step{flex:1;text-align:center;padding:10px;border-radius:var(--radius-full);font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;}
 .booking-step.active{background:var(--blue);color:#fff;box-shadow:0 2px 10px rgba(21,101,192,.3);}
@@ -709,6 +717,7 @@ footer{background:#0A1628;color:rgba(255,255,255,.7);padding:60px 0 0;}
   .hero{min-height:auto;border-radius:0 0 var(--radius-lg) var(--radius-lg);}
   .hero-inner{grid-template-columns:1fr;gap:30px;}
   .hero-img-side{display:none;}
+  .hero-mobile-visual{display:block;}
   .hero h1{font-size:clamp(26px,8vw,42px);}
   .hero-stats{gap:20px;}
   .quick-cats-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
@@ -768,8 +777,8 @@ footer{background:#0A1628;color:rgba(255,255,255,.7);padding:60px 0 0;}
 
 /* WhatsApp Float */
 .whatsapp-float{position:fixed;bottom:28px;left:24px;z-index:900;display:flex;flex-direction:column;align-items:flex-start;gap:10px;}
-.wa-btn{width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;box-shadow:0 4px 18px rgba(37,211,102,.45);cursor:pointer;transition:all .2s;}
-.wa-btn:hover{transform:scale(1.1);box-shadow:0 6px 24px rgba(37,211,102,.6);}
+.wa-btn{width:54px;height:54px;background:#111317;border:1px solid rgba(255,255,255,.08);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 16px 30px rgba(5,7,11,.26);cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,background .22s ease;}
+.wa-btn:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 20px 34px rgba(5,7,11,.34);background:#0A0C10;}
 .wa-label{background:#fff;border-radius:var(--radius-md);padding:8px 14px;font-size:12px;font-weight:700;color:var(--text);box-shadow:var(--shadow-md);white-space:nowrap;display:none;border:1px solid var(--border);}
 .whatsapp-float:hover .wa-label{display:block;}
 
@@ -854,7 +863,10 @@ footer{background:#0A1628;color:rgba(255,255,255,.7);padding:60px 0 0;}
 .star-empty{color:#E0E0E0;}
 
 /* Image error fallback */
-.img-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--blue-pale),var(--bg2));font-size:40px;}
+.img-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#EEF4FF,#DDEBFF);padding:14px;text-align:center;}
+.img-fallback-inner{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:160px;}
+.img-fallback-inner i{font-size:28px;color:var(--blue);}
+.img-fallback-inner span{font-size:11px;font-weight:700;color:var(--blue-dark);line-height:1.35;text-transform:uppercase;letter-spacing:.6px;}
 
 /* Promo code input */
 .promo-row{display:flex;gap:8px;}
@@ -981,62 +993,72 @@ footer{background:#0A1628;color:rgba(255,255,255,.7);padding:60px 0 0;}
 /* ==========================================
    CHEAP SEX TOYS RANKING SECTION
 ========================================== */
-.budget-toys-section{padding:60px 0;background:linear-gradient(135deg,#1A0533,#2D1B69,#0D3060);}
-.budget-title-wrap{display:flex;align-items:center;gap:14px;margin-bottom:8px;}
-.budget-crown{font-size:32px;}
+.budget-toys-section{position:relative;overflow:hidden;padding:64px 0;background:linear-gradient(180deg,#040506 0%,#0A0C0F 52%,#12161B 100%);}
+.budget-toys-section::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 120px);opacity:.16;animation:budget-pan 18s linear infinite;}
+.budget-toys-section::after{content:"";position:absolute;left:-25%;top:78px;width:50%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.78),transparent);opacity:.5;animation:budget-scan 8s linear infinite;}
+.budget-toys-section .container{position:relative;z-index:1;}
+.budget-title-wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:12px;}
+.budget-kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#EAF2FF;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:10px;}
+.budget-motion-rail{overflow:hidden;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);border-radius:999px;padding:10px 0;margin:18px 0 26px;}
+.budget-rail-track{display:flex;gap:28px;min-width:max-content;padding:0 18px;animation:budget-rail 20s linear infinite;}
+.budget-rail-track span{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.72);white-space:nowrap;}
 .budget-ranking-tiers{display:flex;gap:12px;margin-bottom:32px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;}
 .budget-ranking-tiers::-webkit-scrollbar{display:none;}
 .tier-pill{
-  flex-shrink:0;padding:8px 20px;border-radius:999px;
-  font-size:12px;font-weight:800;cursor:pointer;border:2px solid transparent;
+  flex-shrink:0;padding:10px 20px;border-radius:999px;
+  font-size:12px;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,.14);
   transition:all .2s;letter-spacing:.5px;
 }
-.tier-pill.active,.tier-pill:hover{border-color:#fff;background:rgba(255,255,255,.15);color:#fff;}
-.tier-under500{background:rgba(76,175,80,.15);color:#81C784;border-color:#4CAF50;}
-.tier-under500.active,.tier-under500:hover{background:#4CAF50;color:#fff;border-color:#4CAF50;}
-.tier-under1500{background:rgba(33,150,243,.15);color:#90CAF9;border-color:#1976D2;}
-.tier-under1500.active,.tier-under1500:hover{background:#1976D2;color:#fff;border-color:#1976D2;}
-.tier-under3000{background:rgba(255,152,0,.15);color:#FFB74D;border-color:#FF9800;}
-.tier-under3000.active,.tier-under3000:hover{background:#FF9800;color:#fff;border-color:#FF9800;}
-.tier-premium{background:rgba(233,30,99,.15);color:#F48FB1;border-color:#E91E63;}
-.tier-premium.active,.tier-premium:hover{background:#E91E63;color:#fff;border-color:#E91E63;}
+.tier-pill.active,.tier-pill:hover{border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.18);color:#fff;transform:translateY(-1px);}
+.tier-under500,.tier-under1500,.tier-under3000,.tier-premium{background:rgba(255,255,255,.06);color:rgba(255,255,255,.72);}
 .budget-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;}
 .budget-card{
-  background:rgba(255,255,255,.07);
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.04));
   border:1.5px solid rgba(255,255,255,.12);
   border-radius:18px;overflow:hidden;cursor:pointer;
   transition:all .2s;
-  backdrop-filter:blur(10px);
+  backdrop-filter:blur(12px);
 }
-.budget-card:hover{background:rgba(255,255,255,.14);transform:translateY(-4px);border-color:rgba(255,255,255,.25);}
+.budget-card:hover{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.07));transform:translateY(-4px);border-color:rgba(255,255,255,.28);}
 .budget-card-img{height:150px;overflow:hidden;position:relative;}
 .budget-card-img img{width:100%;height:100%;object-fit:cover;}
 .budget-rank-badge{
   position:absolute;top:8px;left:8px;
-  width:28px;height:28px;border-radius:50%;
+  min-width:44px;height:28px;border-radius:999px;
   display:flex;align-items:center;justify-content:center;
-  font-size:12px;font-weight:900;color:#fff;
-  background:linear-gradient(135deg,#FFD700,#FFA000);
+  font-size:10px;font-weight:900;color:#fff;padding:0 10px;letter-spacing:.8px;
+  background:rgba(5,8,12,.82);
 }
-.budget-rank-badge.rank-2{background:linear-gradient(135deg,#90A4AE,#546E7A);}
-.budget-rank-badge.rank-3{background:linear-gradient(135deg,#FF8A65,#BF360C);}
+.budget-rank-badge.rank-2{background:rgba(18,30,48,.88);}
+.budget-rank-badge.rank-3{background:rgba(36,24,10,.88);}
 .budget-rank-badge.rank-other{background:rgba(0,0,0,.5);}
 .budget-card-body{padding:12px;}
 .budget-card-name{font-size:12px;font-weight:700;color:#fff;margin-bottom:4px;line-height:1.3;}
 .budget-card-cat{font-size:10px;color:rgba(255,255,255,.5);margin-bottom:6px;}
-.budget-card-price{font-size:16px;font-weight:900;color:#4CAF50;font-family:'Outfit',sans-serif;}
+.budget-card-price{font-size:16px;font-weight:900;color:#fff;font-family:'Outfit',sans-serif;}
 .budget-card-old{font-size:11px;color:rgba(255,255,255,.4);text-decoration:line-through;margin-left:4px;}
 .budget-card-btn{
   width:100%;margin-top:8px;padding:8px;
-  background:linear-gradient(135deg,#1565C0,#0288D1);
-  background-size:200% 200%;animation:grad-shift 5s ease infinite;
-  border:none;border-radius:10px;color:#fff;
+  background:#fff;
+  border:none;border-radius:10px;color:#111;
   font-size:12px;font-weight:700;cursor:pointer;
   display:flex;align-items:center;justify-content:center;gap:6px;
   transition:opacity .2s;
 }
 .budget-card-btn:hover{opacity:.85;}
 .budget-stars{display:flex;gap:2px;margin-bottom:6px;}
+@keyframes budget-pan{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(120px);}
+}
+@keyframes budget-scan{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(260%);}
+}
+@keyframes budget-rail{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-33%);}
+}
 
 /* ==========================================
    PREGNANCY CARE / EMERGENCY PRIORITY BANNER
@@ -1091,20 +1113,21 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
 .mobile-bottom-nav{
   display:none;
   position:fixed;
-  bottom:0;left:0;right:0;
+  left:14px;right:14px;bottom:14px;
   z-index:950;
-  background:rgba(255,255,255,0.97);
+  background:rgba(5,7,11,.96);
   backdrop-filter:blur(20px);
   -webkit-backdrop-filter:blur(20px);
-  border-top:1px solid var(--border);
-  padding:8px 0;
-  padding-bottom:env(safe-area-inset-bottom,8px);
-  box-shadow:0 -4px 20px rgba(21,101,192,.10);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:24px;
+  padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 18px 40px rgba(5,7,11,.28);
 }
 .mbn-inner{
   display:flex;
   align-items:stretch;
   justify-content:space-around;
+  gap:6px;
 }
 .mbn-item{
   flex:1;
@@ -1112,38 +1135,41 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:3px;
-  padding:6px 4px;
+  gap:5px;
+  padding:4px 3px;
   cursor:pointer;
   border:none;background:none;
   font-family:'Nunito',sans-serif;
-  transition:all .2s;
-  border-radius:12px;
-  margin:0 2px;
+  transition:transform .22s ease;
+  border-radius:16px;
+  margin:0;
 }
-.mbn-item:active{background:var(--blue-pale);}
-.mbn-item.active .mbn-icon{color:var(--blue);}
-.mbn-item.active .mbn-label{color:var(--blue);font-weight:800;}
+.mbn-item:active{transform:scale(.97);}
+.mbn-item.active .mbn-icon{color:#05070B;}
+.mbn-item.active .mbn-label{color:#fff;font-weight:800;}
 .mbn-icon{
-  font-size:18px;color:var(--muted);
-  width:32px;height:32px;
+  font-size:17px;color:#fff;
+  width:40px;height:40px;
   display:flex;align-items:center;justify-content:center;
-  border-radius:10px;
-  transition:all .2s;
+  border-radius:14px;
+  transition:transform .22s ease,background .22s ease,color .22s ease,box-shadow .22s ease;
   position:relative;
+  background:rgba(255,255,255,.08);
 }
 .mbn-item.active .mbn-icon{
-  background:var(--blue-pale);
-  color:var(--blue);
+  background:#fff;
+  color:#05070B;
+  transform:translateY(-2px) scale(1.12);
+  box-shadow:0 10px 20px rgba(255,255,255,.14);
 }
-.mbn-label{font-size:10px;font-weight:600;color:var(--muted);transition:color .2s;}
+.mbn-label{font-size:10px;font-weight:700;color:rgba(255,255,255,.62);transition:color .2s;}
 .mbn-cart-badge{
   position:absolute;top:-4px;right:-4px;
-  background:var(--pink);color:#fff;
+  background:#fff;color:#05070B;
   font-size:9px;font-weight:800;
   border-radius:999px;padding:1px 5px;
   min-width:16px;text-align:center;line-height:1.4;
-  border:2px solid #fff;
+  border:2px solid #05070B;
 }
 
 /* ==========================================
@@ -1151,9 +1177,11 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
 ========================================== */
 @media(max-width:768px){
   .mobile-bottom-nav{display:block;}
+  .whatsapp-float{left:16px;bottom:106px;}
+  .back-to-top{right:16px;bottom:106px;}
 
   /* Give pages bottom breathing room for bottom nav */
-  .page.active{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px));}
+  .page.active{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));}
 
   /* Horizontal scroll for filter buttons */
   .products-filters{
@@ -1748,6 +1776,17 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
           <h1>Your Health,<br>Your <em>Privacy</em>,<br>Delivered.</h1>
           <p class="hero-desc">Premium sexual health products, contraceptives, pleasure items & expert consultations — delivered discreetly across Kenya.</p>
 
+          <div class="hero-mobile-visual">
+            <img src="assets/hero/doc1.jpg" alt="Doctor ready to help with private consultations" data-category="consultation" data-label="Private consultation doctor" onerror="imgFallback(this)">
+            <div class="hero-mobile-badge">
+              <div>
+                <strong>Live calendar booking</strong>
+                <span>Private consultations and WhatsApp support</span>
+              </div>
+              <i class="fas fa-user-doctor"></i>
+            </div>
+          </div>
+
           <div class="hero-search">
             <select>
               <option>All Products</option>
@@ -1792,7 +1831,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
 
         <div class="hero-img-side">
           <div class="hero-img-main">
-            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="Health & Wellness">
+            <img src="assets/hero/doc1.jpg" alt="Doctor supporting private sexual health consultations" data-category="consultation" data-label="Private consultation doctor" onerror="imgFallback(this)">
           </div>
           <div class="hero-float-card card1">
             <div class="fc-icon" style="background:#E8F5E9;"><i class="fas fa-lock" style="color:#2E7D32;font-size:16px;"></i></div>
@@ -1836,17 +1875,17 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
         <div class="adoption-banner-icon"><i class="fas fa-shield-heart" style="font-size:28px;color:#fff;"></i></div>
         <div class="adoption-banner-text">
           <h3>Emergency &amp; Pregnancy Care</h3>
-          <p>Emergency contraception stays available through normal checkout. Pregnancy-care medicines such as misoprostol or mifepristone are handled through a private provider review first, with Paystack invoice payment only after the consultation pathway is started.</p>
+          <p>Emergency contraception, misoprostol and mifepristone can all be added to cart directly with discreet checkout and plain-packaging delivery. Private support is still available if a buyer wants extra guidance before ordering.</p>
         </div>
         <div class="adoption-banner-actions">
-          <button class="btn-white" onclick="filterAndGoShop('Emergency')"><i class="fas fa-pills"></i> View care options</button>
-          <button class="btn-hero-ghost" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);color:#fff;padding:12px 22px;border-radius:var(--radius-full);font-size:14px;font-weight:700;cursor:pointer;" onclick="showPage('booking')"><i class="fas fa-user-doctor"></i> Private consult</button>
+          <button class="btn-white" onclick="filterAndGoShop('Emergency')"><i class="fas fa-pills"></i> Shop care options</button>
+          <button class="btn-hero-ghost" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);color:#fff;padding:12px 22px;border-radius:var(--radius-full);font-size:14px;font-weight:700;cursor:pointer;" onclick="openSupportWhatsApp('Hi SHK, I want help choosing pregnancy-care products.')"><i class="fab fa-whatsapp"></i> WhatsApp support</button>
         </div>
       </div>
       <details class="medical-info">
         <summary><span><i class="fas fa-circle-info"></i> Medication abortion is not emergency contraception</span><i class="fas fa-chevron-down"></i></summary>
         <div class="medical-info-body">
-          <strong>Mifepristone</strong> and <strong>misoprostol</strong> are prescription pregnancy-care medicines used only with provider guidance. Emergency contraception helps prevent pregnancy after sex; medication abortion is different and needs eligibility review, safety screening, follow-up guidance and clear urgent-care instructions from a qualified clinician.
+          <strong>Mifepristone</strong> and <strong>misoprostol</strong> are not the same as Plan B or other morning-after pills. Emergency contraception helps prevent pregnancy after sex, while medication-abortion products are a different category and should be purchased with clear product understanding, privacy in mind, and attention to the instructions supplied with the pack.
         </div>
       </details>
 
@@ -1854,7 +1893,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
       <div style="padding:40px 0;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
           <h3 style="font-family:'Outfit',sans-serif;font-size:26px;font-weight:800;color:var(--text);">Emergency &amp; Pregnancy Care</h3>
-          <span class="tag tag-green"><i class="fas fa-circle" style="font-size:8px;"></i> &nbsp;Private provider review available</span>
+          <span class="tag tag-green"><i class="fas fa-circle" style="font-size:8px;"></i> &nbsp;Direct discreet checkout live</span>
         </div>
         <div class="products-grid" id="emergencyProductsGrid"></div>
       </div>
@@ -1927,11 +1966,11 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
       <div class="priority-emergency">
         <div class="priority-emergency-icon"><i class="fas fa-user-doctor" style="color:#fff;"></i></div>
         <div class="priority-emergency-text">
-          <h4>Private Pregnancy-Care Consults</h4>
-          <p>Misoprostol and mifepristone requests require provider review before payment or delivery. Normal emergency contraception and health-shop products still use the regular cart checkout.</p>
+          <h4>Discreet Pregnancy-Care Orders</h4>
+          <p>Misoprostol, mifepristone and emergency-contraception items now sit in the normal shop flow, so buyers can add them to cart directly and still reach WhatsApp support if they need help.</p>
         </div>
         <div class="priority-emergency-actions">
-          <button class="priority-btn-white" onclick="filterAndGoShop('Emergency')"><i class="fas fa-user-doctor"></i> Consult options</button>
+          <button class="priority-btn-white" onclick="filterAndGoShop('Emergency')"><i class="fas fa-cart-shopping"></i> Shop now</button>
           <button class="priority-btn-ghost" onclick="filterAndGoShop('Vaginal Dryness')"><i class="fas fa-heart-pulse"></i> Health products</button>
         </div>
       </div>
@@ -1973,7 +2012,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
     <div class="container">
       <div class="promo-grid">
         <div class="promo-card" onclick="showPage('booking')">
-          <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=600&q=80" alt="Consultation">
+          <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=600&q=80" alt="Consultation" referrerpolicy="no-referrer" data-category="consultation" data-label="Consultation" onerror="imgFallback(this)">
           <div class="promo-card-overlay"></div>
           <div class="promo-card-content">
             <div class="promo-card-tag">Expert Consultation</div>
@@ -1982,7 +2021,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
           </div>
         </div>
         <div class="promo-card" onclick="showPage('shop')">
-          <img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&q=80" alt="Contraceptives">
+          <img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&q=80" alt="Contraceptives" referrerpolicy="no-referrer" data-category="contraceptives" data-label="Contraceptives" onerror="imgFallback(this)">
           <div class="promo-card-overlay" style="background:linear-gradient(135deg,rgba(194,24,91,.85),rgba(233,30,99,.5));"></div>
           <div class="promo-card-content">
             <div class="promo-card-tag">Up to 30% Off</div>
@@ -2012,7 +2051,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
     <div class="container">
       <div class="info-grid">
         <div class="info-img">
-          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=700&q=80" alt="Healthcare Consultation">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=700&q=80" alt="Healthcare Consultation" referrerpolicy="no-referrer" data-category="healthcare consultation" data-label="Healthcare Consultation" onerror="imgFallback(this)">
         </div>
         <div>
           <div class="section-label"><i class="fas fa-heart"></i> Why Choose SHK</div>
@@ -2060,7 +2099,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
       </div>
       <div class="cta-actions">
         <button class="btn-hero-primary" onclick="showPage('booking')"><i class="fas fa-calendar-check"></i> Book Now – KES 799</button>
-        <button class="btn-hero-ghost" onclick="showPage('contact')"><i class="fas fa-whatsapp"></i> WhatsApp Us</button>
+        <button class="btn-hero-ghost" onclick="openSupportWhatsApp('Hi SHK, I need help with my order.')"><i class="fas fa-whatsapp"></i> WhatsApp Us</button>
       </div>
     </div>
   </div>
@@ -2262,7 +2301,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
             <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
             <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
             <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
-            <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://wa.me/254778903044" target="_blank" rel="noopener" class="social-btn"><i class="fab fa-whatsapp"></i></a>
             <a href="#" class="social-btn"><i class="fab fa-x-twitter"></i></a>
           </div>
         </div>
@@ -2290,7 +2329,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
         <div>
           <div class="footer-col-title">Contact</div>
           <div class="footer-contact-item"><i class="fas fa-envelope"></i> sexualhealthkenya@proton.me</div>
-          <div class="footer-contact-item"><i class="fab fa-whatsapp"></i> +254 700 123 456</div>
+          <div class="footer-contact-item"><i class="fab fa-whatsapp"></i> +254 778 903 044</div>
           <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</div>
           <div class="footer-contact-item"><i class="fas fa-clock"></i> Mon–Sat 8am–8pm</div>
           <div style="margin-top:16px;">
@@ -2393,7 +2432,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
       <article class="guide-article">
         <div class="guide-kicker"><i class="fas fa-user-doctor"></i> Educational Pregnancy-Care Guide</div>
         <h2>Mifepristone and Misoprostol: What the Two Main Medicines Are</h2>
-        <p class="guide-lead">This overview is educational only. Medication abortion is not the same as emergency contraception, and the safest next step depends on pregnancy duration, symptoms, medical history, local prescribing rules, and follow-up access. That is why these products on SHK route to a private consultation instead of direct checkout.</p>
+        <p class="guide-lead">This overview is educational only. Medication abortion is not the same as emergency contraception, and the safest next step still depends on pregnancy duration, symptoms, medical history, local prescribing rules, and follow-up access. SHK lists these products for discreet direct checkout while keeping private support available for buyers who want extra help before ordering.</p>
 
         <div class="guide-meta-box">
           <div class="guide-meta-card">
@@ -2402,7 +2441,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
           </div>
           <div class="guide-meta-card">
             <span>Meta Description</span>
-            <strong>Learn what mifepristone and misoprostol are, how they differ from emergency contraception, and why provider guidance matters before payment or delivery.</strong>
+              <strong>Learn what mifepristone and misoprostol are, how they differ from emergency contraception, and what buyers should understand before direct checkout.</strong>
           </div>
           <div class="guide-meta-card">
             <span>URL Slug</span>
@@ -2434,7 +2473,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
             <ul>
               <li>Explains the two main medicines clearly for readers comparing pregnancy-care options.</li>
               <li>Separates medication abortion from emergency contraception to reduce confusion.</li>
-              <li>Guides high-intent readers toward consultation, private support, and urgent care when needed.</li>
+              <li>Guides high-intent readers toward discreet ordering, private support, and urgent care when needed.</li>
             </ul>
           </div>
         </div>
@@ -2490,7 +2529,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
                 </tr>
                 <tr>
                   <td><strong>SHK pathway</strong></td>
-                  <td>Private consultation before payment or delivery.</td>
+                  <td>Direct shop checkout with private support available on request.</td>
                   <td>Normal health-shop browsing and checkout.</td>
                 </tr>
               </tbody>
@@ -2515,11 +2554,11 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
         </div>
 
         <div class="guide-block">
-          <h3>Why SHK Uses Consultation Gating for These Products</h3>
+          <h3>How SHK Handles Discreet Ordering for These Products</h3>
           <ul>
-            <li>It reduces the chance that a reader confuses emergency contraception with medication abortion.</li>
-            <li>It lets the care team screen for risks, answer questions privately, and send a Paystack invoice only when consultation is the right next step.</li>
-            <li>It supports discreet, judgment-free care without turning a high-stakes medical topic into a normal impulse checkout flow.</li>
+            <li>It keeps emergency contraception clearly separated from medication-abortion products so buyers can compare the right category fast.</li>
+            <li>It supports direct checkout, plain packaging, and private WhatsApp help when a buyer wants product clarification before paying.</li>
+            <li>It still points readers toward urgent care immediately when warning signs or uncertainty make self-selection unsafe.</li>
           </ul>
         </div>
 
@@ -2541,7 +2580,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
           <h3>Internal Link Ideas</h3>
           <div class="guide-link-list">
             <button class="btn-outline" onclick="filterAndGoShop('Emergency')"><i class="fas fa-pills"></i> Emergency & pregnancy-care products</button>
-            <button class="btn-outline" onclick="showPage('booking')"><i class="fas fa-calendar-check"></i> Book a private consultation</button>
+            <button class="btn-outline" onclick="openSupportWhatsApp('Hi SHK, I want help with mifepristone or misoprostol before I order.')"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</button>
             <button class="btn-outline" onclick="showPage('contact')"><i class="fas fa-envelope"></i> Contact confidential support</button>
           </div>
         </div>
@@ -2554,8 +2593,8 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
               <p>No. Emergency contraception and medication-abortion care are different pathways with different goals and different safety questions.</p>
             </div>
             <div class="guide-faq-item">
-              <h4>Why is there no direct checkout button for these items?</h4>
-              <p>Because higher-risk medical topics need provider review, privacy protection, and follow-up planning before any payment or delivery.</p>
+              <h4>Can I order these products directly from the site?</h4>
+              <p>Yes. SHK now lists them inside the normal shop flow with discreet checkout, while still offering private support if a buyer wants extra help before ordering.</p>
             </div>
             <div class="guide-faq-item">
               <h4>Can educational content replace a clinician?</h4>
@@ -2922,7 +2961,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
               <div class="calendly-status" id="calendlyStatus">Connecting</div>
             </div>
             <div class="calendly-embed" id="calendlyEmbed">
-              <div class="calendly-empty">Calendly booking will load here once the event link or rotated API token is configured.</div>
+              <div class="calendly-empty">Loading live Calendly booking for the clinic.</div>
             </div>
           </div>
 
@@ -3083,7 +3122,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
             <div class="cd-icon"><i class="fab fa-whatsapp"></i></div>
             <div>
               <div class="cd-label">WhatsApp (24/7)</div>
-              <div class="cd-value">+254 700 123 456</div>
+              <div class="cd-value">+254 778 903 044</div>
             </div>
           </div>
           <div class="contact-detail">
@@ -3158,7 +3197,7 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
 <!-- WHATSAPP FLOAT -->
 <div class="whatsapp-float">
   <div class="wa-label">Chat on WhatsApp</div>
-  <a href="https://wa.me/254700123456" target="_blank" class="wa-btn" title="WhatsApp Us"><i class="fab fa-whatsapp"></i></a>
+  <a href="https://wa.me/254778903044" target="_blank" rel="noopener" class="wa-btn" title="WhatsApp Us"><i class="fab fa-whatsapp"></i></a>
 </div>
 
 <!-- BACK TO TOP -->
@@ -3187,9 +3226,146 @@ h1,h2,h3,.section-title,.adoption-banner-text h3,.cta-text h2,
 const ALL_PRODUCTS = {};
 function registerProducts(arr){ arr.forEach(p => ALL_PRODUCTS[p.id] = p); }
 
+const PAYSTACK_PUBLIC_KEY = 'pk_live_25326faa1eb18c409d00036d4cc673d2820eb2ac';
+const SUPPORT_EMAIL = 'sexualhealthkenya@proton.me';
+const SUPPORT_PHONE_DISPLAY = '+254 778 903 044';
+const SUPPORT_PHONE_RAW = '254778903044';
+const SUPPORT_WHATSAPP_URL = `https://wa.me/${SUPPORT_PHONE_RAW}`;
+
+function isUnstableRemoteImage(src = '') {
+  return /^https?:\/\//i.test(src) && /(images\.unsplash\.com|ke\.jumia\.is)/i.test(src);
+}
+
+function sanitizePlaceholderText(value) {
+  return String(value || '')
+    .replace(/[&<>"']/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 42) || 'SHK Wellness';
+}
+
+function paletteForImage(category = '', bg = '') {
+  const gradientColors = String(bg).match(/#[0-9A-Fa-f]{3,8}/g);
+  if (gradientColors && gradientColors.length >= 2) return [gradientColors[0], gradientColors[1]];
+
+  const value = `${category} ${bg}`.toLowerCase();
+  if (value.includes('vibrator') || value.includes('pleasure') || value.includes('rose')) return ['#0C4EA3', '#2D8CFF'];
+  if (value.includes('dildo') || value.includes('lingerie')) return ['#8D164A', '#F26C9E'];
+  if (value.includes('anal') || value.includes('male')) return ['#0F4C81', '#71B6FF'];
+  if (value.includes('bdsm')) return ['#121821', '#434F64'];
+  if (value.includes('lubricant') || value.includes('massage') || value.includes('dryness')) return ['#136F63', '#56C9B7'];
+  if (value.includes('condom') || value.includes('protection')) return ['#0F766E', '#58D6CC'];
+  if (value.includes('sti') || value.includes('yeast') || value.includes('bv') || value.includes('wash')) return ['#1E3A8A', '#6EA8FF'];
+  if (value.includes('mife') || value.includes('miso') || value.includes('emergency')) return ['#0B4AA0', '#5A9BFF'];
+  return ['#183153', '#4D7CC7'];
+}
+
+function placeholderImageFor({ label = '', category = '', bg = '' } = {}) {
+  const [start, end] = paletteForImage(category, bg);
+  const title = sanitizePlaceholderText(label || category || 'SHK Product');
+  const subtitle = sanitizePlaceholderText(category || 'Sexual Wellness');
+  const monogram = (title.split(' ').map(word => word[0]).join('').slice(0, 2) || 'SH').toUpperCase();
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" role="img" aria-label="${title}">
+      <defs>
+        <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${start}" />
+          <stop offset="100%" stop-color="${end}" />
+        </linearGradient>
+      </defs>
+      <rect width="960" height="960" rx="72" fill="url(#g)" />
+      <circle cx="760" cy="180" r="170" fill="rgba(255,255,255,0.10)" />
+      <circle cx="170" cy="780" r="220" fill="rgba(255,255,255,0.08)" />
+      <rect x="92" y="92" width="180" height="52" rx="26" fill="rgba(255,255,255,0.18)" />
+      <text x="182" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">SHK DIRECT</text>
+      <text x="92" y="560" font-family="Arial, sans-serif" font-size="220" font-weight="800" fill="rgba(255,255,255,0.14)">${monogram}</text>
+      <text x="92" y="700" font-family="Arial, sans-serif" font-size="74" font-weight="700" fill="#FFFFFF">${title}</text>
+      <text x="92" y="772" font-family="Arial, sans-serif" font-size="34" fill="rgba(255,255,255,0.82)">${subtitle}</text>
+      <text x="92" y="840" font-family="Arial, sans-serif" font-size="24" fill="rgba(255,255,255,0.68)">Plain-packaging delivery • Private support</text>
+    </svg>
+  `;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+function stabilizeCatalogImage(item, meta = {}) {
+  if (!item) return item;
+  const label = meta.label || item.name || item.title || 'SHK Product';
+  const category = meta.category || item.cat || item.title || 'Wellness';
+  const bg = meta.bg || item.bg || '';
+
+  if (isUnstableRemoteImage(item.img)) {
+    item.img = placeholderImageFor({ label, category, bg });
+  }
+
+  if (Array.isArray(item.gallery)) {
+    item.gallery = item.gallery.map((src, index) => (
+      isUnstableRemoteImage(src)
+        ? placeholderImageFor({ label: `${label} ${index + 1}`, category, bg })
+        : src
+    ));
+  }
+
+  return item;
+}
+
+function stabilizeCatalogCollection(items, metaBuilder) {
+  if (!Array.isArray(items)) return;
+  items.forEach(item => stabilizeCatalogImage(item, metaBuilder ? (metaBuilder(item) || {}) : {}));
+}
+
+function stabilizeExistingImages(root = document) {
+  root.querySelectorAll('img').forEach(img => {
+    const src = img.getAttribute('src') || '';
+    if (!isUnstableRemoteImage(src)) return;
+    const label = img.dataset?.label || img.alt || 'SHK Product';
+    const category = img.dataset?.category || img.alt || 'Sexual Wellness';
+    img.src = placeholderImageFor({ label, category });
+    img.alt = `${label} placeholder`;
+  });
+}
+
+function fallbackIconFor(category) {
+  const value = String(category || '').toLowerCase();
+  if (value.includes('vibrator') || value.includes('pleasure')) return 'fa-wand-magic-sparkles';
+  if (value.includes('lubricant') || value.includes('dryness')) return 'fa-droplet';
+  if (value.includes('condom') || value.includes('protection')) return 'fa-shield-heart';
+  if (value.includes('sti')) return 'fa-vial';
+  if (value.includes('consult') || value.includes('emergency') || value.includes('mife') || value.includes('miso')) return 'fa-pills';
+  return 'fa-box-open';
+}
+
 /* Global image fallback — avoids quote-escaping inside template literals */
 function imgFallback(el) {
-  el.parentElement.innerHTML = '<div class="img-fallback"><i class="fas fa-pills" style="font-size:32px;color:#90A4AE;"></i></div>';
+  if (!el) return;
+  const category = el.dataset?.category || el.alt || 'Product';
+  const label = el.dataset?.label || category || 'Product image';
+  const icon = fallbackIconFor(category);
+
+  if (!el.dataset.fallbackApplied) {
+    el.dataset.fallbackApplied = '1';
+    el.src = placeholderImageFor({ label, category });
+    el.alt = `${label} placeholder`;
+    el.style.objectFit = 'cover';
+    el.style.padding = '0';
+    el.style.background = 'transparent';
+    el.style.border = '0';
+    return;
+  }
+
+  if (!el.dataset.logoFallbackApplied) {
+    el.dataset.logoFallbackApplied = '1';
+    el.src = 'assets/branding/logo-360.png';
+    el.alt = `${label} placeholder`;
+    el.style.objectFit = 'contain';
+    el.style.padding = '10px';
+    el.style.background = 'linear-gradient(135deg,#EEF4FF,#DDEBFF)';
+    el.style.border = '1px solid rgba(17,76,158,.10)';
+    return;
+  }
+
+  if (el.parentElement && el.parentElement.children.length === 1) {
+    el.parentElement.innerHTML = `<div class="img-fallback"><div class="img-fallback-inner"><i class="fas ${icon}"></i><span>${label}</span></div></div>`;
+  }
 }
 
 /* ==========================================
@@ -3208,10 +3384,10 @@ const quickCategories = [
 
 const healthProducts = [
   // ===== CONSULT-GATED PREGNANCY CARE =====
-  { id: 1, name: 'Misoprostol Original', cat: 'Emergency', price: 2900, oldPrice: null, rating: 4.8, reviews: 126, badge: 'Consult', img: 'assets/products/miso.png', gallery: ['assets/products/miso.png','assets/products/miso2.png','assets/products/miso-generic.png'], requiresConsult: true, ctaLabel: 'Request private consult', sourceName: 'Private provider review', sourceUrl: '#', medicalNotice: 'Medication abortion is not emergency contraception. This medicine requires private provider guidance before any payment or delivery.', desc: 'Original misoprostol listing for confidential pregnancy-care consultation. A clinician must review eligibility, timing, safety questions and follow-up before fulfillment.' },
-  { id: 2, name: 'Misoprostol Generic', cat: 'Emergency', price: 1699, oldPrice: null, rating: 4.6, reviews: 94, badge: 'Generic', img: 'assets/products/miso-generic.png', gallery: ['assets/products/miso-generic.png','assets/products/miso.png','assets/products/miso2.png'], requiresConsult: true, ctaLabel: 'Request private consult', sourceName: 'Private provider review', sourceUrl: '#', medicalNotice: 'Medication abortion is not emergency contraception. This medicine requires private provider guidance before any payment or delivery.', desc: 'Generic misoprostol option shown for consultation intake only. Provider review is required to discuss appropriate care, risks, warning signs and follow-up.' },
-  { id: 3, name: 'Mifepristone Original', cat: 'Emergency', price: 2500, oldPrice: null, rating: 4.7, reviews: 88, badge: 'Consult', img: 'assets/products/mesoo.jpeg', gallery: ['assets/products/mesoo.jpeg','assets/products/msso.jpeg','assets/products/miso.png'], requiresConsult: true, ctaLabel: 'Request private consult', sourceName: 'Private provider review', sourceUrl: '#', medicalNotice: 'Mifepristone is used only under provider direction and is not the same as Plan B or morning-after pills.', desc: 'Original mifepristone listing for a private consultation pathway. A qualified provider must confirm suitability and advise on the complete regimen and follow-up.' },
-  { id: 4, name: 'Mifepristone Generic', cat: 'Emergency', price: 1700, oldPrice: null, rating: 4.5, reviews: 71, badge: 'Generic', img: 'assets/products/mesoo-generic.jpeg', gallery: ['assets/products/mesoo-generic.jpeg','assets/products/msso.jpeg','assets/products/miso2.png'], requiresConsult: true, ctaLabel: 'Request private consult', sourceName: 'Private provider review', sourceUrl: '#', medicalNotice: 'Mifepristone is used only under provider direction and is not the same as Plan B or morning-after pills.', desc: 'Generic mifepristone option shown for confidential intake. Payment and delivery are handled only after provider review and approval.' },
+  { id: 1, name: 'Misoprostol Original', cat: 'Emergency', price: 2900, oldPrice: null, rating: 4.8, reviews: 126, badge: 'Direct', img: '/assets/products/miso.png', gallery: ['/assets/products/miso.png','/assets/products/miso2.png','/assets/products/miso-generic.png'], requiresConsult: false, sourceName: 'SHK Direct', sourceUrl: '#', medicalNotice: 'Medication abortion is not emergency contraception. Read the included product information carefully before use.', desc: 'Original misoprostol listing available for discreet direct checkout with plain-packaging delivery.' },
+  { id: 2, name: 'Misoprostol Generic', cat: 'Emergency', price: 1699, oldPrice: null, rating: 4.6, reviews: 94, badge: 'Generic', img: '/assets/products/miso-generic.png', gallery: ['/assets/products/miso-generic.png','/assets/products/miso2.png','/assets/products/miso.png'], requiresConsult: false, sourceName: 'SHK Direct', sourceUrl: '#', medicalNotice: 'Medication abortion is not emergency contraception. Read the included product information carefully before use.', desc: 'Generic misoprostol option for buyers who want a lower-price direct checkout choice with discreet packaging.' },
+  { id: 3, name: 'Mifepristone Original', cat: 'Emergency', price: 2500, oldPrice: null, rating: 4.7, reviews: 88, badge: 'Direct', img: '/assets/products/msso.jpeg', gallery: ['/assets/products/msso.jpeg','/assets/products/mesoo.jpeg','/assets/products/mesoo-generic.jpeg'], requiresConsult: false, sourceName: 'SHK Direct', sourceUrl: '#', medicalNotice: 'Mifepristone is not the same as Plan B or other morning-after pills. Read the included product information carefully before use.', desc: 'Original mifepristone listing available inside the standard health-shop checkout flow with discreet delivery.' },
+  { id: 4, name: 'Mifepristone Generic', cat: 'Emergency', price: 1700, oldPrice: null, rating: 4.5, reviews: 71, badge: 'Generic', img: '/assets/products/mesoo-generic.jpeg', gallery: ['/assets/products/mesoo-generic.jpeg','/assets/products/mesoo.jpeg','/assets/products/msso.jpeg'], requiresConsult: false, sourceName: 'SHK Direct', sourceUrl: '#', medicalNotice: 'Mifepristone is not the same as Plan B or other morning-after pills. Read the included product information carefully before use.', desc: 'Generic mifepristone option with direct checkout, plain-packaging delivery and optional private support over WhatsApp.' },
 
   // ===== pH BALANCING & ODOR CONTROL =====
   { id: 5, name: 'Vagisil PH Balance Intimate Wash 250ml', cat: 'pH & Odor Control', price: 1450, oldPrice: null, rating: 4.6, reviews: 238, badge: 'Jumia Ref', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/08/7476723/1.jpg?3926', sourceName: 'Jumia Kenya', sourceUrl: 'https://www.jumia.co.ke/catalog/?q=Vagisil%20PH%20Balance%20Intimate%20Wash%20250ml', desc: 'pH-focused intimate wash for daily external cleansing and freshness. Gentle store copy based on Jumia-referenced feminine wash listings.' },
@@ -3247,7 +3423,7 @@ const toyCategories = [
   { id: 'dildos', name: 'Dildos & Realistic', icon: 'fas fa-venus', bg: 'linear-gradient(135deg,#C2185B,#F48FB1)', count: 34, img: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=400&q=80' },
   { id: 'anal', name: 'Anal Play', icon: 'fas fa-circle-dot', bg: 'linear-gradient(135deg,#1565C0,#90CAF9)', count: 19, img: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=400&q=80' },
   { id: 'couples', name: 'Couples Toys', icon: 'fas fa-heart', bg: 'linear-gradient(135deg,#E91E63,#F8BBD9)', count: 22, img: 'https://images.unsplash.com/photo-1522748906645-95d8adfd52c7?w=400&q=80' },
-  { id: 'male', name: 'Male Pleasure', icon: 'fas fa-mars', bg: 'linear-gradient(135deg,#0277BD,#80DEEA)', count: 24, img: 'assets/branding/logo-360.png' },
+  { id: 'male', name: 'Male Pleasure', icon: 'fas fa-mars', bg: 'linear-gradient(135deg,#0277BD,#80DEEA)', count: 24, img: 'https://ke.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/22/0275023/1.jpg?8682' },
   { id: 'bdsm', name: 'BDSM & Bondage', icon: 'fas fa-link', bg: 'linear-gradient(135deg,#212121,#616161)', count: 17, img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=400&q=80' },
   { id: 'massage', name: 'Massage & Sensual', icon: 'fas fa-hand-holding-heart', bg: 'linear-gradient(135deg,#2E7D32,#A5D6A7)', count: 15, img: 'https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=400&q=80' },
   { id: 'lubricants', name: 'Lubricants & Oils', icon: 'fas fa-droplet', bg: 'linear-gradient(135deg,#F57F17,#FFE082)', count: 31, img: 'https://images.unsplash.com/photo-1556228852-6d35a585d566?w=400&q=80' },
@@ -3289,9 +3465,9 @@ const toyProducts = [
   { id: 131, name: 'Durex 50ml Sex Lube Water Based Lubricant', desc: 'Long-lasting, body-safe formula. Compatible with all toys and condoms for smooth, comfortable pleasure.', cat: 'lubricants', price: 1999, oldPrice: null, rating: 4.5, reviews: 298, badge: 'Hot', img: `data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/4REKRXhpZgAATU0AKgAAAAgABQESAAMAAAABAAEAAAE7AAIAAAARAAAIVodpAAQAAAABAAAIaJydAAEAAAAiAAAQ4OocAAcAAAgMAAAASgAAAAAc6gAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEdpdHMgQ29sbGVjdGlvbnMAAAAFkAMAAgAAABQAABC2kAQAAgAAABQAABDKkpEAAgAAAAM5NgAAkpIAAgAAAAM5NgAA6hwABwAACAwAAAiqAAAAABzqAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMjAyMzowODoyOSAxMzoyNzoyOQAyMDIzOjA4OjI5IDEzOjI3OjI5AAAARwBpAHQAcwAgAEMAbwBsAGwAZQBjAHQAaQBvAG4AcwAAAP/hCyNodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvADw/eHBhY2tldCBiZWdpbj0n77u/JyBpZD0nVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkJz8+DQo8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIj48cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSJ1dWlkOmZhZjViZGQ1LWJhM2QtMTFkYS1hZDMxLWQzM2Q3NTE4MmYxYiIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIi8+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iPjx4bXA6Q3JlYXRlRGF0ZT4yMDIzLTA4LTI5VDEzOjI3OjI5Ljk1NzwveG1wOkNyZWF0ZURhdGU+PC9yZGY6RGVzY3JpcHRpb24+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iPjxkYzpjcmVhdG9yPjxyZGY6U2VxIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+PHJkZjpsaT5HaXRzIENvbGxlY3Rpb25zPC9yZGY6bGk+PC9yZGY6U2VxPg0KCQkJPC9kYzpjcmVhdG9yPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAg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` },
   { id: 132, name: 'KLY lubricating jelly 42g', desc: 'Long-lasting, body-safe formula. Compatible with all toys and condoms for smooth, comfortable pleasure.', cat: 'lubricants', price: 1999, oldPrice: null, rating: 4.6, reviews: 134, badge: null, img: `data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/4REKRXhpZgAATU0AKgAAAAgABQESAAMAAAABAAEAAAE7AAIAAAARAAAIVodpAAQAAAABAAAIaJydAAEAAAAiAAAQ4OocAAcAAAgMAAAASgAAAAAc6gAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEdpdHMgQ29sbGVjdGlvbnMAAAAFkAMAAgAAABQAABC2kAQAAgAAABQAABDKkpEAAgAAAAM2MQAAkpIAAgAAAAM2MQAA6hwABwAACAwAAAiqAAAAABzqAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMjAyNDowOTowNyAxMzo0NTowNwAyMDI0OjA5OjA3IDEzOjQ1OjA3AAAARwBpAHQAcwAgAEMAbwBsAGwAZQBjAHQAaQBvAG4AcwAAAP/hCyNodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvADw/eHBhY2tldCBiZWdpbj0n77u/JyBpZD0nVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkJz8+DQo8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIj48cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSJ1dWlkOmZhZjViZGQ1LWJhM2QtMTFkYS1hZDMxLWQzM2Q3NTE4MmYxYiIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIi8+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iPjx4bXA6Q3JlYXRlRGF0ZT4yMDI0LTA5LTA3VDEzOjQ1OjA3LjYxMTwveG1wOkNyZWF0ZURhdGU+PC9yZGY6RGVzY3JpcHRpb24+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iPjxkYzpjcmVhdG9yPjxyZGY6U2VxIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+PHJkZjpsaT5HaXRzIENvbGxlY3Rpb25zPC9yZGY6bGk+PC9yZGY6U2VxPg0KCQkJPC9kYzpjcmVhdG9yPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAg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` },
   { id: 133, name: 'Massage Oil infused with essential oils', desc: 'Long-lasting, body-safe formula. Compatible with all toys and condoms for smooth, comfortable pleasure.', cat: 'lubricants', price: 1999, oldPrice: null, rating: 4.7, reviews: 401, badge: null, img: `data:image/jpeg;base64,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` },
-  { id: 134, name: 'Eros Powerful Dual Tongue Rose Sex Toy', desc: 'Whisper-quiet yet powerfully satisfying. Multiple speeds and patterns designed for deep pleasure and effortless arousal.', cat: 'vibrators', price: 1999, oldPrice: null, rating: 4.8, reviews: 256, badge: null, img: `` },
-  { id: 135, name: 'Eros Multi Head 12 Frequency Sex Vibrator', desc: 'Whisper-quiet yet powerfully satisfying. Multiple speeds and patterns designed for deep pleasure and effortless arousal.', cat: 'vibrators', price: 1999, oldPrice: null, rating: 4.9, reviews: 389, badge: null, img: `` },
-  { id: 136, name: 'Clit Licking Tongue Sucking Rose Vibrator', desc: 'Whisper-quiet yet powerfully satisfying. Multiple speeds and patterns designed for deep pleasure and effortless arousal.', cat: 'vibrators', price: 1999, oldPrice: null, rating: 4.4, reviews: 211, badge: 'Hot', img: `` }
+  { id: 134, name: 'Eros Powerful Dual Tongue Rose Sex Toy', desc: 'Dual-touch rose toy with a tongue-style stimulator and a soft silicone finish for focused external pleasure.', cat: 'vibrators', price: 1999, oldPrice: null, rating: 4.8, reviews: 256, badge: 'Rose', img: 'https://ke.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/34/3567452/1.jpg?6486' },
+  { id: 135, name: '2-in-1 Automatic Telescopic Rose Vibrator', desc: 'Automatic rose vibrator with telescopic motion and multiple intensity settings for more varied stimulation.', cat: 'vibrators', price: 1999, oldPrice: null, rating: 4.9, reviews: 389, badge: '2 in 1', img: 'https://ke.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/26/4495623/1.jpg?0224' },
+  { id: 136, name: 'Clit Licking Tongue Sucking Rose Vibrator', desc: 'Rose-style suction toy designed for targeted clitoral stimulation with a compact rechargeable body.', cat: 'vibrators', price: 1999, oldPrice: null, rating: 4.4, reviews: 211, badge: 'Hot', img: 'https://ke.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/29/1127862/1.jpg?2772' }
 ];
 
 // BUDGET / CHEAP SEX TOYS — ranked by price tiers
@@ -3301,20 +3477,20 @@ const budgetToys = [
   { id: 202, name: 'Bullet Vibe (Basic)', tier: 'under500', price: 420, oldPrice: 600, rating: 4.3, reviews: 245, cat: 'Vibrators', img: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=400&q=80' },
   { id: 203, name: 'Textured Condoms 12-Pack', tier: 'under500', price: 280, oldPrice: null, rating: 4.7, reviews: 891, cat: 'Condoms', img: 'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=400&q=80' },
   { id: 204, name: 'Flavoured Lube Sachet Pack', tier: 'under500', price: 350, oldPrice: 480, rating: 4.4, reviews: 178, cat: 'Lubricants', img: 'https://images.unsplash.com/photo-1556228852-6d35a585d566?w=400&q=80' },
-  { id: 205, name: 'Cock Ring (Silicone)', tier: 'under500', price: 490, oldPrice: null, rating: 4.2, reviews: 134, cat: 'Male Pleasure', img: 'assets/branding/logo-360.png' },
+  { id: 205, name: 'Silicone Vibrating Ring', tier: 'under500', price: 490, oldPrice: null, rating: 4.2, reviews: 134, cat: 'Male Pleasure', img: 'https://ke.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/82/705607/1.jpg?5150' },
   { id: 206, name: 'Satin Blindfold', tier: 'under500', price: 320, oldPrice: null, rating: 4.5, reviews: 201, cat: 'BDSM', img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=400&q=80' },
   // Under KES 1500
   { id: 207, name: 'Classic Bullet Vibrator', tier: 'under1500', price: 1200, oldPrice: 1800, rating: 4.6, reviews: 389, cat: 'Vibrators', img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80' },
   { id: 208, name: 'Couples Vibrating Ring', tier: 'under1500', price: 1400, oldPrice: 1900, rating: 4.7, reviews: 256, cat: 'Couples', img: 'https://images.unsplash.com/photo-1522748906645-95d8adfd52c7?w=400&q=80' },
   { id: 209, name: 'Silicone Lube 200ml', tier: 'under1500', price: 950, oldPrice: 1300, rating: 4.6, reviews: 523, cat: 'Lubricants', img: 'https://images.unsplash.com/photo-1556228852-6d35a585d566?w=400&q=80' },
   { id: 210, name: 'Satin Cuffs & Blindfold Set', tier: 'under1500', price: 1300, oldPrice: 1700, rating: 4.5, reviews: 167, cat: 'BDSM', img: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80' },
-  { id: 211, name: 'Male Masturbation Sleeve', tier: 'under1500', price: 1100, oldPrice: 1500, rating: 4.4, reviews: 298, cat: 'Male Pleasure', img: 'assets/branding/logo-360.png' },
+  { id: 211, name: 'Classic Male Masturbator Cup', tier: 'under1500', price: 1100, oldPrice: 1500, rating: 4.4, reviews: 298, cat: 'Male Pleasure', img: 'https://ke.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/22/0275023/1.jpg?8682' },
   { id: 212, name: 'Massage Oil Set (3 scents)', tier: 'under1500', price: 850, oldPrice: 1200, rating: 4.7, reviews: 412, cat: 'Massage', img: 'https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=400&q=80' },
   // Under KES 3000
   { id: 213, name: 'Rose Suction Vibrator', tier: 'under3000', price: 2800, oldPrice: 3800, rating: 4.9, reviews: 567, cat: 'Vibrators', img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80' },
   { id: 214, name: 'Realistic Dildo 7-inch', tier: 'under3000', price: 2600, oldPrice: 3400, rating: 4.7, reviews: 387, cat: 'Dildos', img: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=400&q=80' },
   { id: 215, name: 'Prostate Massager Pro', tier: 'under3000', price: 2900, oldPrice: 3700, rating: 4.8, reviews: 189, cat: 'Anal Play', img: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=400&q=80' },
-  { id: 216, name: 'Male Masturbator Cup Pro', tier: 'under3000', price: 2200, oldPrice: 3000, rating: 4.5, reviews: 312, cat: 'Male Pleasure', img: 'assets/branding/logo-360.png' },
+  { id: 216, name: 'Rechargeable Male Masturbator', tier: 'under3000', price: 2200, oldPrice: 3000, rating: 4.5, reviews: 312, cat: 'Male Pleasure', img: 'https://ke.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/52/5959623/1.jpg?0315' },
   { id: 217, name: 'Remote Control Egg Vibe', tier: 'under3000', price: 2400, oldPrice: 2900, rating: 4.6, reviews: 234, cat: 'Couples', img: 'https://images.unsplash.com/photo-1522748906645-95d8adfd52c7?w=400&q=80' },
   { id: 218, name: 'Beginner Bondage Kit (5pc)', tier: 'under3000', price: 2700, oldPrice: 3500, rating: 4.4, reviews: 156, cat: 'BDSM', img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=400&q=80' },
   // Premium
@@ -3325,6 +3501,11 @@ const budgetToys = [
   { id: 223, name: 'Luxury Vibrating Butt Plug', tier: 'premium', price: 3800, oldPrice: 5200, rating: 4.8, reviews: 201, cat: 'Anal Play', img: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=400&q=80' },
   { id: 224, name: 'Interactive Sync Vibrator Set', tier: 'premium', price: 7200, oldPrice: 9000, rating: 4.9, reviews: 145, cat: 'Couples', img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80' },
 ];
+
+stabilizeCatalogCollection(healthProducts, item => ({ label: item.name, category: item.cat }));
+stabilizeCatalogCollection(toyCategories, item => ({ label: item.name, category: item.name, bg: item.bg }));
+stabilizeCatalogCollection(toyProducts, item => ({ label: item.name, category: item.cat }));
+stabilizeCatalogCollection(budgetToys, item => ({ label: item.name, category: item.cat }));
 
 const faqs = [
   { q: 'Is my order completely discreet?', a: 'Yes. All orders are shipped in plain, unmarked packaging with no product descriptions. Your bank/M-Pesa statement will read "SHK Wellness" — nothing identifying.' },
@@ -3348,7 +3529,6 @@ let requestedConsultProduct = null;
 let calDate = new Date();
 let selectedDate = null;
 let selectedTime = null;
-const SUPPORT_EMAIL = 'sexualhealthkenya@proton.me';
 
 async function postJson(url, payload) {
   const response = await fetch(url, {
@@ -3371,6 +3551,38 @@ function setButtonBusy(button, busy, label) {
     button.disabled = false;
     button.innerHTML = button.dataset.originalHtml || button.innerHTML;
   }
+}
+
+function supportWhatsAppLink(message = '') {
+  return `${SUPPORT_WHATSAPP_URL}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
+}
+
+function openSupportWhatsApp(message = '') {
+  window.open(supportWhatsAppLink(message), '_blank', 'noopener');
+}
+
+function currentCartTotals() {
+  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  const delivery = subtotal >= 2000 ? 0 : 200;
+  return { subtotal, delivery, total: subtotal + delivery };
+}
+
+function loadPaystackScript() {
+  return new Promise((resolve, reject) => {
+    if (window.PaystackPop) return resolve();
+    const existing = document.querySelector('script[src*="js.paystack.co/v1/inline.js"]');
+    if (existing) {
+      existing.addEventListener('load', resolve, { once: true });
+      existing.addEventListener('error', reject, { once: true });
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = 'https://js.paystack.co/v1/inline.js';
+    script.async = true;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
 }
 
 /* ==========================================
@@ -3462,7 +3674,7 @@ function renderProductCard(p) {
   return `
     <div class="product-card">
       <div class="product-img" onclick="openProductModal(${p.id})" style="cursor:pointer;">
-        <img src="${p.img}" alt="${safeName}" loading="lazy" onerror="imgFallback(this)">
+        <img src="${p.img}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer" data-category="${p.cat}" data-label="${safeName}" onerror="imgFallback(this)">
         <div class="product-badges">${badgeHtml}<span class="product-badge pb-discreet" style="background:#1565C0;font-size:10px;"><i class="fas fa-lock" style="font-size:9px;"></i> Discreet</span></div>
         <button class="product-wishlist ${isWished?'active':''}" onclick="event.stopPropagation();toggleWishlist(${p.id},this)">
           <i class="${isWished?'fas':'far'} fa-heart"></i>
@@ -3558,7 +3770,7 @@ function renderHomeToysCats() {
   if (!grid) return;
   grid.innerHTML = toyCategories.map(c => `
     <div class="toy-cat-card" onclick="showPage('toys')">
-      <img src="${c.img}" alt="${c.name}" loading="lazy">
+      <img src="${c.img}" alt="${c.name}" loading="lazy" referrerpolicy="no-referrer" data-category="${c.name}" data-label="${c.name}" onerror="imgFallback(this)">
       <div class="toy-cat-overlay"></div>
       <div class="toy-cat-content">
         <div class="toy-cat-icon"><i class="${c.icon}" style="font-size:18px;color:#fff;"></i></div>
@@ -3723,7 +3935,7 @@ function renderCart() {
         ${cart.map(item => `
           <div class="cart-item">
             <div class="cart-item-img">
-              <img src="${item.img}" alt="${(item.name||'').replace(/\"/g,'&quot;')}" loading="lazy">
+              <img src="${item.img}" alt="${(item.name||'').replace(/\"/g,'&quot;')}" loading="lazy" referrerpolicy="no-referrer" data-category="${(item.cat || item.category || '').replace(/\"/g,'&quot;')}" data-label="${(item.name||'').replace(/\"/g,'&quot;')}" onerror="imgFallback(this)">
             </div>
             <div class="cart-item-details">
               <div class="cart-item-name">${item.name}</div>
@@ -3918,6 +4130,7 @@ async function submitBooking(e) {
   if (!email.includes('@')) { showToast('Please enter a valid email', true); return; }
 
   const dateStr = selectedDate ? selectedDate.toLocaleDateString('en-KE', { weekday:'long', month:'long', day:'numeric' }) : 'your selected date';
+  const preferredTimeLabel = selectedTime || 'Flexible';
   const consultContext = requestedConsultProduct
     ? `Requested product: ${requestedConsultProduct.name} (listed at KES ${requestedConsultProduct.price.toLocaleString()}). Provider review required before any medicine payment or delivery.`
     : '';
@@ -3938,7 +4151,13 @@ async function submitBooking(e) {
     showSuccess('Invoice Sent!', `A Paystack consultation invoice for KES 799 has been sent to ${email}. You can complete the appointment time in Calendly.`);
     document.getElementById('calendlyPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (error) {
-    showToast(error.message || 'Unable to send invoice right now', true);
+    const message = error.message || 'Unable to send invoice right now';
+    if (/Paystack is not configured/i.test(message)) {
+      showToast('Consultation payment is still being finalized. Opening WhatsApp support now.', true);
+      openSupportWhatsApp(`Hi SHK, I want to book a consultation.\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nPreferred date: ${dateStr}\nPreferred time: ${preferredTimeLabel}\nTopic: ${topic || consultationType || 'Private consultation'}\nNotes: ${bookingMessage || 'Please help me complete the booking.'}`);
+    } else {
+      showToast(message, true);
+    }
   } finally {
     setButtonBusy(button, false);
   }
@@ -3964,7 +4183,14 @@ async function submitCheckout(e) {
     localStorage.setItem('shkPendingCart', JSON.stringify({ cart, email, total: checkout.amount }));
     window.location.href = checkout.authorizationUrl;
   } catch (error) {
-    showToast(error.message || 'Unable to start Paystack checkout', true);
+    const message = error.message || 'Unable to start Paystack checkout';
+    if (/Paystack is not configured/i.test(message)) {
+      const cartSummary = cart.slice(0, 4).map(item => `${item.name} x${item.qty}`).join(', ');
+      showToast('Secure checkout is still being finalized. Opening WhatsApp support now.', true);
+      openSupportWhatsApp(`Hi SHK, I want to complete my order but Paystack checkout is not configured yet.\n\nEmail: ${email}\nDelivery address: ${address}\nCart: ${cartSummary || 'Not captured'}`);
+    } else {
+      showToast(message, true);
+    }
     setButtonBusy(button, false);
   }
 }
@@ -4121,7 +4347,7 @@ function openProductModal(id) {
   const discount = p.oldPrice ? Math.round((1-p.price/p.oldPrice)*100) : 0;
   const safeName = (p.name||'').replace(/"/g,'&quot;');
   const galleryHtml = Array.isArray(p.gallery) && p.gallery.length
-    ? `<div class="consult-gallery">${p.gallery.map(src => `<img src="${src}" alt="${safeName} option" loading="lazy" onerror="imgFallback(this)">`).join('')}</div>`
+    ? `<div class="consult-gallery">${p.gallery.map(src => `<img src="${src}" alt="${safeName} option" loading="lazy" referrerpolicy="no-referrer" data-category="${p.cat}" data-label="${safeName} option" onerror="imgFallback(this)">`).join('')}</div>`
     : '';
   const noticeHtml = p.medicalNotice
     ? `<div class="consult-gated-note"><i class="fas fa-user-doctor"></i><span>${p.medicalNotice}</span></div>`
@@ -4153,7 +4379,7 @@ function openProductModal(id) {
   document.getElementById('productModalInner').innerHTML = `
     <button class="pm-close" onclick="document.getElementById('productModal').classList.remove('show')"><i class="fas fa-times"></i></button>
     <div class="pm-img">
-      <img src="${p.img}" alt="${safeName}" loading="lazy" onerror="imgFallback(this)">
+      <img src="${p.img}" alt="${safeName}" loading="lazy" referrerpolicy="no-referrer" data-category="${p.cat}" data-label="${safeName}" onerror="imgFallback(this)">
       ${galleryHtml}
     </div>
     <div class="pm-body">
@@ -4226,7 +4452,7 @@ function liveSearch(q) {
   }
   container.innerHTML = results.slice(0,8).map(p => `
     <div class="search-result-item" onclick="document.getElementById('searchModal').classList.remove('show');openProductModal(${p.id})">
-      <img src="${p.img}" class="search-result-img" onerror="this.style.background='var(--blue-pale)'">
+      <img src="${p.img}" class="search-result-img" loading="lazy" referrerpolicy="no-referrer" data-category="${(p.cat || '').replace(/"/g,'&quot;')}" data-label="${(p.name || '').replace(/"/g,'&quot;')}" onerror="imgFallback(this)">
       <div style="flex:1;">
         <div class="search-result-name">${p.name}</div>
         <div style="font-size:12px;color:var(--muted);">${p.cat}</div>
@@ -4286,7 +4512,7 @@ function renderSharedFooter(pageId) {
             <p style="font-size:13.5px;color:rgba(255,255,255,.6);line-height:1.7;max-width:280px;margin-bottom:16px;">Kenya's trusted destination for sexual health. Discreet. Certified. Caring.</p>
             <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:6px 14px;border-radius:999px;font-size:12px;color:rgba(255,255,255,.7);"><i class="fas fa-lock" style="font-size:10px;"></i> All orders ship in plain packaging</div>
             <div style="display:flex;gap:8px;margin-top:14px;">
-              ${['fab fa-instagram','fab fa-facebook-f','fab fa-tiktok','fab fa-whatsapp','fab fa-x-twitter'].map(i=>`<a href="#" style="width:34px;height:34px;background:rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font-size:14px;transition:all .2s;" onmouseover="this.style.background='var(--blue)';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,.1)';this.style.color='rgba(255,255,255,.7)'"><i class="${i}"></i></a>`).join('')}
+              ${['fab fa-instagram','fab fa-facebook-f','fab fa-tiktok','fab fa-whatsapp','fab fa-x-twitter'].map(i=>`<a href="${i === 'fab fa-whatsapp' ? SUPPORT_WHATSAPP_URL : '#'}" ${i === 'fab fa-whatsapp' ? 'target="_blank" rel="noopener"' : ''} style="width:34px;height:34px;background:rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font-size:14px;transition:all .2s;" onmouseover="this.style.background='var(--blue)';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,.1)';this.style.color='rgba(255,255,255,.7)'"><i class="${i}"></i></a>`).join('')}
             </div>
           </div>
           <div>
@@ -4300,7 +4526,7 @@ function renderSharedFooter(pageId) {
           <div>
             <div style="font-size:12px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;">Contact</div>
             <div style="font-size:13px;color:rgba(255,255,255,.6);margin-bottom:10px;"><i class="fas fa-envelope" style="color:#90CAF9;width:16px;margin-right:8px;"></i>sexualhealthkenya@proton.me</div>
-            <div style="font-size:13px;color:rgba(255,255,255,.6);margin-bottom:10px;"><i class="fab fa-whatsapp" style="color:#90CAF9;width:16px;margin-right:8px;"></i>+254 700 123 456</div>
+            <div style="font-size:13px;color:rgba(255,255,255,.6);margin-bottom:10px;"><i class="fab fa-whatsapp" style="color:#90CAF9;width:16px;margin-right:8px;"></i>+254 778 903 044</div>
             <div style="font-size:13px;color:rgba(255,255,255,.6);margin-bottom:10px;"><i class="fas fa-map-marker-alt" style="color:#90CAF9;width:16px;margin-right:8px;"></i>Westlands, Nairobi</div>
             <div style="font-size:13px;color:rgba(255,255,255,.6);margin-bottom:16px;"><i class="fas fa-clock" style="color:#90CAF9;width:16px;margin-right:8px;"></i>Mon–Sat 8am–8pm EAT</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -4388,7 +4614,7 @@ function renderHistoryStrip() {
   inner.innerHTML = `<div class="history-label"><i class="fas fa-clock-rotate-left"></i> Recently Viewed</div>` +
     viewHistory.map(p => `
       <div class="history-item" onclick="openProductModal(${p.id})">
-        <img class="history-item-img" src="${p.img}" alt="${p.name}" onerror="this.style.background='var(--blue-pale)'">
+        <img class="history-item-img" src="${p.img}" alt="${p.name}" loading="lazy" referrerpolicy="no-referrer" data-category="${(p.cat || '').replace(/"/g,'&quot;')}" data-label="${(p.name || '').replace(/"/g,'&quot;')}" onerror="imgFallback(this)">
         <div class="history-item-name">${p.name.split(' ').slice(0,2).join(' ')}</div>
         <div class="history-item-price">KES ${p.price.toLocaleString()}</div>
       </div>
@@ -4419,7 +4645,7 @@ function renderWishDrawer() {
     if (!p) return '';
     return `
       <div class="wish-item" onclick="openProductModal(${p.id});document.getElementById('wishDrawer').classList.remove('open')">
-        <img src="${p.img}" alt="${p.name}" onerror="this.style.background='var(--blue-pale)'">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" referrerpolicy="no-referrer" data-category="${(p.cat || '').replace(/"/g,'&quot;')}" data-label="${(p.name || '').replace(/"/g,'&quot;')}" onerror="imgFallback(this)">
         <div class="wish-item-info">
           <div class="wish-item-name">${p.name}</div>
           <div class="wish-item-price">KES ${p.price.toLocaleString()}</div>
@@ -4463,7 +4689,7 @@ function renderBudgetGrid(tier) {
     return `
       <div class="budget-card" onclick="addToCart(${t.id});showToast('Added to cart!')">
         <div class="budget-card-img">
-          <img src="${t.img}" alt="${t.name}" loading="lazy" onerror="this.style.background='rgba(255,255,255,.1)'">
+          <img src="${t.img}" alt="${t.name}" loading="lazy" referrerpolicy="no-referrer" data-category="${(t.cat || '').replace(/"/g,'&quot;')}" data-label="${(t.name || '').replace(/"/g,'&quot;')}" onerror="imgFallback(this)">
           <div class="budget-rank-badge ${rankClass}">${i === 0 ? '👑' : '#' + (i+1)}</div>
         </div>
         <div class="budget-card-body">
@@ -4511,6 +4737,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderEmergencyGrid();
   renderSaleGrid();
   renderBudgetGrid('under500');
+  stabilizeExistingImages();
 
   // Inject shared footers into inner pages
   ['shop','toys','booking','cart','contact'].forEach(id => renderSharedFooter(id));

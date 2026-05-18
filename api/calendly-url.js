@@ -1,4 +1,5 @@
 const { json, publicError } = require('./_lib');
+const DEFAULT_CALENDLY_URL = 'https://calendly.com/sexualhealthkenya-proton/30min';
 
 async function calendly(path, token) {
   const response = await fetch(`https://api.calendly.com${path}`, {
@@ -32,9 +33,9 @@ module.exports = async function calendlyUrl(req, res) {
     const token = process.env.CALENDLY_ACCESS_TOKEN;
     if (!token) {
       return json(res, 200, {
-        url: null,
-        source: 'missing',
-        message: 'Set CALENDLY_EVENT_URL or CALENDLY_ACCESS_TOKEN to enable live Calendly booking.'
+        url: DEFAULT_CALENDLY_URL,
+        source: 'default',
+        message: 'Using the clinic default scheduling link.'
       });
     }
 
@@ -52,6 +53,13 @@ module.exports = async function calendlyUrl(req, res) {
       message: event ? undefined : 'No active Calendly event types were found.'
     });
   } catch (error) {
+    if (DEFAULT_CALENDLY_URL) {
+      return json(res, 200, {
+        url: DEFAULT_CALENDLY_URL,
+        source: 'default',
+        message: 'Using the clinic default scheduling link while the Calendly API is unavailable.'
+      });
+    }
     return json(res, error.statusCode || 500, publicError(error));
   }
 };
