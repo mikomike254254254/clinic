@@ -54,7 +54,7 @@ function cleanText(value, max = 180) {
 function paystackSecret() {
   const key = process.env.PAYSTACK_SECRET_KEY;
   if (!key) {
-    const err = new Error('Paystack is not configured. Set PAYSTACK_SECRET_KEY in Vercel environment variables.');
+    const err = new Error('Secure checkout is not configured. Set PAYSTACK_SECRET_KEY in Vercel environment variables.');
     err.statusCode = 500;
     throw err;
   }
@@ -86,7 +86,7 @@ async function paystack(path, options = {}) {
 
   const payload = await response.json().catch(() => ({}));
   if (!response.ok || payload.status === false) {
-    const err = new Error(payload.message || `Paystack request failed with status ${response.status}.`);
+    const err = new Error(payload.message || `Checkout request failed with status ${response.status}.`);
     err.statusCode = response.status;
     err.paystack = payload;
     throw err;

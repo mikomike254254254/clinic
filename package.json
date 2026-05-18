@@ -1,7 +1,7 @@
 {
   "name": "clinic",
   "version": "1.0.0",
-  "description": "Sexual Health Kenya storefront with Paystack checkout and Calendly booking support.",
+  "description": "Sexual Health Kenya storefront with secure checkout and Calendly booking support.",
   "main": "index.html",
   "scripts": {
     "test": "node --check api/_lib.js && node --check api/create-checkout.js && node --check api/create-consultation-invoice.js && node --check api/verify-payment.js && node --check api/calendly-url.js",

@@ -1,11 +1,11 @@
 {
   "name": "Sexual Health Kenya",
   "short_name": "SHK",
-  "description": "Discreet sexual wellness shopping, private consultations, and educational guidance for informed adult health choices in Kenya.",
+  "description": "Discreet abortion pill support, private consultations, and secure M-Pesa and card checkout for adults in Kenya.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f5f8ff",
-  "theme_color": "#081f44",
+  "theme_color": "#03162f",
   "icons": [
     {
       "src": "assets/branding/android-chrome-192.png",
